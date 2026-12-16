@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="Precios e inflación">Precios e inflación</title>
+<meta name="description" content="Precios e inflación en Bolivia: inflación oficial por departamento y por división, e Índice de Precios de Consumo de Alta Frecuencia con precios diarios de La Paz, Cochabamba y Santa Cruz. Fuente: Instituto Nacional de Estadística (INE) y estimación propia." data-i18n-content="descripcion">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23000'/%3E%3Cpath d='M12 4.5 18.5 8.2 12 12 5.5 8.2z' fill='%23fff'/%3E%3Cpath d='M5.5 8.2V15.8L12 19.5V12zM18.5 8.2V15.8L12 19.5V12z' fill='none' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --m0:#7fccf3; --m1:#2192c4; --m2:#1a62ad; --ine:#8a8f97;
+  --azul:#2192c4; --azul2:#1f93cf; --azul3:#7fccf3; --marino:#0b2f6b;
+  --barra-azul:linear-gradient(90deg,#1668b8,#2192c4 55%,#7fccf3);
+  --fondo:#000000; --fondo2:#0b0b0c;
+  --panel:rgba(255,255,255,.03); --panel2:#0d1117;
+  --borde:rgba(255,255,255,.08); --borde2:rgba(255,255,255,.16); --borde3:rgba(255,255,255,.28);
+  --tinta:#f7f7f8; --tinta2:#9b9ba1; --tinta3:#7a7a80; --suave:#dcdcde;
+  --acento:#2192c4; --acento2:#7fccf3;
+  --rejilla:rgba(255,255,255,.12); --cero:rgba(255,255,255,.5); --eje:#b3b4ba;
+  --sombra:0 18px 44px rgba(0,0,0,.65);
+  --sube:#7fccf3; --baja:#8e929a;
+  --plata:linear-gradient(135deg,#fdfdfd 0%,#d5d7dc 28%,#9fa2a9 52%,#e3e5e9 74%,#ffffff 100%);
+  --plata-texto:linear-gradient(100deg,#ffffff 0%,#e4e5e9 22%,#a4a7ae 46%,#eef0f3 68%,#ffffff 100%);
+  --haz:rgba(127,204,243,.55); --halo:rgba(33,146,196,.09);
+  --nav:rgba(0,0,0,.62);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --curva:cubic-bezier(.22,.61,.36,1); --paso:200ms; --paso2:240ms;
+  --ancho:1200px; --r:20px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:var(--sans);font-size:15px;
+  line-height:1.55;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--tinta);color:#000}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.env{width:100%;max-width:var(--ancho);margin-inline:auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media (min-width:900px){.env{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+
+.nav{position:sticky;top:0;z-index:50;background:var(--nav);
+  -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid var(--borde);padding-top:env(safe-area-inset-top,0px)}
+.nav-in{height:64px;display:flex;align-items:center;gap:14px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.marca svg{width:22px;height:22px;display:block}
+.nav-links{display:flex;gap:2px;margin-left:auto;margin-right:6px}
+.idioma{display:inline-flex;align-items:center;margin-right:8px}
+.idioma button{font:500 13.5px/1 var(--sans);padding:6px 9px;border:0;background:none;color:var(--tinta3);cursor:pointer;transition:color .2s}
+.idioma button+button{border-left:1px solid var(--borde2)}
+.idioma button:hover{color:var(--tinta2)}
+.idioma button[aria-pressed="true"]{color:var(--tinta)}
+.nav-links a{font-size:14px;color:var(--tinta2);padding:8px 12px;border-radius:8px;white-space:nowrap;transition:color .2s,background-color .2s}
+.nav-in .corto{display:none}
+@media (max-width:1000px){.nav-in .largo{display:none}.nav-in .corto{display:inline}}
+.nav-links a:hover{color:var(--tinta);background:rgba(255,255,255,.05)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:34px;padding:0 14px;
+  border-radius:8px;font:500 14px/1 var(--sans);letter-spacing:-.01em;border:1px solid transparent;
+  cursor:pointer;white-space:nowrap;background:var(--tinta);color:#000;transition:background-color .2s}
+.btn:hover{background:var(--suave)}
+@media (max-width:780px){.nav-links{display:none}.idioma{margin-left:auto}}
+
+.grad{background:var(--plata-texto);background-size:220% 100%;background-position:30% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+h1.grad{animation:brillo 7s ease-in-out infinite alternate}
+@keyframes brillo{from{background-position:0% 0}to{background-position:100% 0}}
+
+.portada{position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(64px,8vw,112px) 0 clamp(52px,6vw,84px)}
+.portada-media{position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,#03101e 0%,#0a2c4a 50%,#03101e 100%)}
+.portada-onda,.portada-picos{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.portada-velo{position:absolute;inset:0;
+  background:radial-gradient(50% 50% at 50% 46%,rgba(2,10,22,.8) 0%,rgba(2,10,22,.55) 50%,rgba(2,10,22,.15) 85%,rgba(2,10,22,0) 100%),
+             linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(3,14,30,.25) 40%,rgba(0,0,0,.85) 100%)}
+.portada::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--haz),transparent)}
+.portada-txt{text-align:center}
+.portada h1{margin:0 auto;max-width:22ch;font-weight:600;font-size:clamp(2.1rem,5vw,4rem);
+  line-height:1.05;letter-spacing:-.045em;text-wrap:balance;filter:drop-shadow(0 2px 26px rgba(0,0,0,.85))}
+.portada-txt p{margin:22px auto 0;max-width:60ch;font-size:clamp(1rem,1.3vw,1.1rem);color:#c9cacf;
+  text-wrap:pretty;text-shadow:0 1px 16px rgba(0,0,0,.9)}
+.portada-txt p b{color:var(--tinta);font-weight:500}
+.portada .tablero{max-width:980px;margin:clamp(34px,4vw,50px) auto 0;gap:26px 22px}
+.portada .tj{border:0;background:none;box-shadow:none;padding:0 4px;translate:none}
+.portada .tj .et{color:#b9c6d2;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.portada .tj.foco .et{color:var(--azul3)}
+.portada .tj .p{color:#a9b2bc;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.portada .tj .n .v{font-size:clamp(28px,3vw,36px);filter:drop-shadow(0 2px 16px rgba(0,0,0,.9))}
+.portada .tj .n .u{color:#a9b2bc}
+
+.sec{position:relative;isolation:isolate;padding-block:clamp(64px,8vw,104px)}
+.sec+.sec{border-top:1px solid var(--borde)}
+.sec+.sec::before{content:"";position:absolute;top:-1px;left:50%;width:min(760px,82%);height:1px;
+  transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--haz),transparent)}
+.sec::after{content:"";position:absolute;top:0;left:50%;width:min(900px,100%);height:260px;
+  transform:translateX(-50%);background:radial-gradient(50% 100% at 50% 0%,var(--halo),transparent 75%);
+  pointer-events:none;z-index:-1}
+.sec-cab{max-width:760px;margin:0 auto clamp(28px,4vw,44px);text-align:center}
+.kicker{display:inline-flex;align-items:center;gap:9px;margin:0;font-size:14px;font-weight:500;color:var(--tinta2)}
+.kicker::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--azul);
+  box-shadow:0 0 10px rgba(33,146,196,.8)}
+.sec-cab h2{margin:14px 0 0;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.06;letter-spacing:-.04em;
+  font-weight:600;text-wrap:balance}
+
+.caja{position:relative;min-width:0;padding:8px 0}
+.mapa-rejilla > .caja + .caja,.dv-rejilla > .caja + .caja{border-left:1px solid var(--borde);
+  padding-left:clamp(20px,3vw,44px)}
+.mapa-rejilla > .caja:first-child,.dv-rejilla > .caja:first-child{padding-right:clamp(20px,3vw,44px)}
+@media (max-width:900px){
+  .mapa-rejilla > .caja + .caja,.dv-rejilla > .caja + .caja{border-left:0;padding-left:0;
+    border-top:1px solid var(--borde);padding-top:28px;margin-top:12px}
+  .mapa-rejilla > .caja:first-child,.dv-rejilla > .caja:first-child{padding-right:0}
+}
+
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:10px;border:1px solid var(--borde2);
+  background:rgba(255,255,255,.03)}
+.seg button{font:500 13.5px/1 var(--sans);letter-spacing:-.01em;color:var(--tinta2);cursor:pointer;
+  height:32px;padding:0 14px;border:0;border-radius:7px;background:none;white-space:nowrap;
+  transition:background-color .2s,color .2s}
+.seg button:hover{color:var(--tinta)}
+.seg button[aria-pressed="true"]{background:var(--tinta);color:#000}
+.mandos{display:flex;flex-wrap:wrap;align-items:end;justify-content:center;gap:16px 28px;
+  margin:0 auto 22px}
+.mandos .campo{min-width:190px}
+
+.campo{display:flex;flex-direction:column;gap:7px;min-width:0}
+.etq{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--tinta3);text-align:center}
+.sel{position:relative}
+.sel svg{display:inline-block;width:auto;height:auto;overflow:visible}
+.sel-cara{font:inherit;font-size:13.5px;font-weight:500;color:var(--tinta);cursor:pointer;
+  position:relative;display:flex;align-items:center;justify-content:center;gap:7px;
+  width:100%;padding:6px 16px;border:0;background:none;border-bottom:1px solid var(--borde2);
+  transition:border-color var(--paso) ease,color var(--paso) ease}
+.sel-cara:hover,.sel-cara[aria-expanded="true"]{border-color:var(--azul3)}
+.sel-cara:focus-visible{outline:2px solid var(--tinta);outline-offset:3px;border-radius:2px}
+.sel-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flecha{position:absolute;right:0;top:50%;flex:0 0 auto;color:var(--tinta3);transform:translateY(-50%);
+  transition:transform var(--paso2) var(--curva)}
+.sel-cara[aria-expanded="true"] .flecha{transform:translateY(-50%) rotate(180deg)}
+.sel-lista{position:absolute;z-index:40;top:calc(100% + 7px);left:50%;min-width:100%;max-height:340px;
+  overflow-y:auto;padding:5px;border-radius:12px;border:1px solid var(--borde2);background:var(--panel2);
+  box-shadow:var(--sombra);transform:translateX(-50%);animation:abrir .18s var(--curva)}
+@keyframes abrir{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translateX(-50%)}}
+.sel-lista button{font:inherit;font-size:13px;font-weight:500;color:var(--tinta2);display:flex;align-items:center;
+  gap:10px;width:100%;white-space:nowrap;text-align:left;padding:7px 11px;border:0;border-radius:8px;
+  background:none;cursor:pointer;transition:background-color var(--paso) ease,color var(--paso) ease}
+.sel-lista button:hover{background:rgba(255,255,255,.07);color:var(--tinta)}
+.sel-lista button:focus-visible{outline:2px solid var(--tinta);outline-offset:-2px}
+.sel-lista button[aria-selected="true"]{color:var(--tinta);font-weight:600}
+.sel-ic{flex:0 0 auto;display:inline-flex;color:var(--tinta2)}
+.sel-lista button[aria-selected="true"] .sel-ic,.sel-cara .sel-ic{color:var(--tinta)}
+
+.mapa-rejilla{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;align-items:center}
+@media (max-width:900px){.mapa-rejilla{grid-template-columns:1fr}}
+.mapa-caja{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.mapa{width:100%;max-width:520px;margin:0 auto}
+.mapa svg{display:block;width:100%;height:auto;overflow:visible}
+.depto{stroke:#000;stroke-width:1.4;vector-effect:non-scaling-stroke;cursor:pointer;
+  transition:fill .45s var(--curva),opacity .2s}
+.mapa svg:hover .depto{opacity:.55}
+.mapa svg .depto.activo{opacity:1}
+.mapa .contorno{fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;vector-effect:non-scaling-stroke;
+  pointer-events:none;opacity:0;transition:opacity .15s}
+.mapa .contorno.on{opacity:1}
+.mapa text{pointer-events:none;font-family:var(--mono);text-anchor:middle;transition:fill .45s var(--curva)}
+.mapa .nom{font-family:var(--sans);font-weight:500}
+@media (max-width:600px){.mapa .nom{display:none}.mapa .val{font-size:46px}}
+.escala{width:min(320px,100%);font-family:var(--mono);font-size:11px;color:var(--tinta3)}
+.escala i{display:block;height:6px;border-radius:99px;margin-bottom:6px;
+  background:linear-gradient(90deg,rgb(14,40,72),rgb(33,146,196),rgb(178,226,250))}
+.escala span{display:flex;justify-content:space-between}
+.nacional{text-align:center;padding:4px 0 22px;border-bottom:1px solid var(--borde);margin-bottom:10px}
+.nacional .et{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta2)}
+.nacional .v{display:block;margin:10px 0 6px;font-size:clamp(2.4rem,4.4vw,3.2rem);font-weight:600;
+  letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.nacional .v small{font-size:.4em;font-weight:500;letter-spacing:0;color:var(--tinta2);margin-left:4px}
+.nacional .p{font-family:var(--mono);font-size:12px;color:var(--tinta3)}
+.ranking{list-style:none;margin:0;padding:0}
+.ranking li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:4px 12px;
+  padding:9px 8px;border-radius:10px;cursor:default;transition:background-color .2s}
+.ranking li.activo{background:rgba(33,146,196,.12)}
+.ranking .n{font-family:var(--mono);font-size:11.5px;color:var(--tinta3);text-align:right}
+.ranking .q{min-width:0}
+.ranking .q b{font-weight:500;font-size:14px}
+.ranking .q span{color:var(--tinta3);font-family:var(--mono);font-size:10.5px;margin-left:8px;opacity:.7}
+.ranking .v{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+.ranking .barra{grid-column:2 / 4;height:4px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.ranking .barra i{display:block;height:100%;border-radius:99px;background:var(--barra-azul);
+  transform-origin:left center;transition:width .5s var(--curva)}
+.ranking .barra i.neg{background:rgba(255,255,255,.28)}
+.nota{margin:16px auto 0;max-width:92ch;text-align:center;font-size:12px;color:var(--tinta3);line-height:1.6}
+
+.dv-rejilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+@media (max-width:900px){.dv-rejilla{grid-template-columns:1fr}}
+.dv-cab{text-align:center;margin-bottom:14px}
+.dv-cab h3{margin:0;font-size:1.3rem;font-weight:600;letter-spacing:-.025em}
+.dv-cab p{margin:6px 0 0;font-family:var(--mono);font-size:11.5px;color:var(--tinta3)}
+.mk-gen{border-bottom:0;margin:0 0 4px;padding-bottom:18px}
+.mekko{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.mekko .b{transition:opacity .2s,stroke .2s;animation:aparece .5s ease backwards;stroke:transparent;stroke-width:1.5}
+.mekko .b:hover{stroke:#fff}
+.mekko text{pointer-events:none}
+.mekko .t-nom{font-family:var(--sans);font-weight:500}
+.mekko .t-num{font-family:var(--sans);font-weight:600;letter-spacing:-.02em}
+.mekko .t-pp{font-family:var(--mono)}
+
+.mando{position:relative;z-index:30;margin:0 0 6px;padding:14px 12px;border-radius:16px;
+  border:1px solid var(--borde);background:rgba(10,10,11,.82);
+  -webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+@media (min-width:1101px){.mando{position:sticky;top:76px}}
+.controles{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(auto,1fr);gap:16px;align-items:end;margin:0}
+#campo-ciudad{min-width:max-content}
+.campo-ancho{grid-column:span 2}
+@media (max-width:1100px){
+  .controles{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:16px}
+  .campo-ancho{grid-column:span 1}
+}
+@keyframes entrar-columna{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes destello-filete{0%,55%{border-bottom-color:var(--tinta)}100%{border-bottom-color:var(--borde2)}}
+.campo.entra{animation:entrar-columna .42s var(--curva) both}
+.campo.entra .sel-cara{animation:destello-filete .95s var(--curva) both}
+#campo-fechas{align-items:center;margin-top:16px}
+.fechas{display:flex;gap:14px;align-items:center;justify-content:center;color:var(--tinta3)}
+.fechas input{font:inherit;font-size:13.5px;font-weight:500;font-variant-numeric:tabular-nums;width:9.6em;
+  padding:6px 2px 6px 8px;border:0;border-bottom:1px solid var(--borde2);border-radius:0;background:none;
+  color:var(--tinta);color-scheme:dark;cursor:pointer;transition:border-color var(--paso) ease}
+.fechas input:hover,.fechas input:focus{outline:none;border-color:var(--azul3)}
+.fechas input::-webkit-calendar-picker-indicator{opacity:.45;cursor:pointer;transition:opacity var(--paso) ease}
+.fechas input:hover::-webkit-calendar-picker-indicator{opacity:.9}
+.campo.entra .fechas input{animation:destello-filete .95s var(--curva) both}
+.aviso{margin:18px 0 0;font-size:13px;color:var(--tinta2);border-left:2px solid var(--tinta);padding-left:12px}
+
+.tablero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 6px}
+@media (max-width:900px){.tablero{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.tablero{grid-template-columns:1fr}}
+.tj{position:relative;padding:18px 18px 18px;border-radius:16px;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  border:1px solid var(--borde);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+  animation:subir .5s cubic-bezier(.22,1,.36,1) backwards;
+  transition:translate var(--paso2) var(--curva),border-color var(--paso) ease}
+.tj.foco{border-color:var(--borde2)}
+.tj:nth-child(1){animation-delay:.02s} .tj:nth-child(2){animation-delay:.07s}
+.tj:nth-child(3){animation-delay:.12s} .tj:nth-child(4){animation-delay:.17s}
+.tj:nth-child(5){animation-delay:.22s} .tj:nth-child(6){animation-delay:.27s}
+@keyframes subir{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tj:hover{translate:0 -3px;border-color:var(--borde2)}
+.tj .et{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta3)}
+.tj.foco .et{color:var(--tinta2)}
+.tj .n{display:flex;align-items:baseline;justify-content:center;gap:5px;flex-wrap:wrap;margin:10px 0 7px}
+.tj .n .v{font-size:27px;font-weight:600;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.tj.foco .n .v{background:linear-gradient(110deg,#ffffff 15%,var(--azul3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tj .n .u{font-size:13px;font-weight:500;color:var(--tinta2)}
+.tj .p{font-size:11.5px;color:var(--tinta2);line-height:1.45}
+.tj .q{display:block;margin-top:3px;font-size:10.5px;opacity:.8}
+.tj .p b{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums;color:var(--tinta)}
+
+.lienzo{margin-top:10px}
+.bloque{position:relative;padding:48px 0 40px}
+.bloque + .bloque{border-top:1px solid var(--borde)}
+.bloque + .bloque::before{content:"";position:absolute;top:-1px;left:50%;width:min(560px,70%);height:1px;
+  transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(127,204,243,.75),transparent)}
+.bloque + .bloque::after{content:"";position:absolute;top:0;left:50%;width:min(720px,100%);height:120px;
+  transform:translateX(-50%);background:radial-gradient(50% 100% at 50% 0%,rgba(33,146,196,.08),transparent 75%);
+  pointer-events:none}
+@media (max-width:520px){.bloque{padding:36px 0 30px}}
+.cab{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center}
+.cab-sub{margin:6px 0 13px}
+.bloque h3{margin:0;font-size:1.2rem;letter-spacing:-.02em;font-weight:600;text-align:center}
+.bloque .sub{margin:8px auto 14px;max-width:80ch;text-align:center;color:var(--tinta2);font-size:13px}
+.cab-sub .sub{margin:0}
+.vivo{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--tinta2)}
+.vivo i{width:6px;height:6px;border-radius:99px;background:var(--azul3);animation:latido 2.2s infinite}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgba(127,204,243,.6)}70%{box-shadow:0 0 0 8px rgba(127,204,243,0)}100%{box-shadow:0 0 0 0 rgba(127,204,243,0)}}
+.leyenda{display:flex;gap:7px 20px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--tinta2);margin:12px 0 14px}
+.leyenda span.it{display:inline-flex;align-items:center;gap:8px;font-weight:500;transition:color var(--paso) ease}
+.leyenda span.it:hover{color:var(--tinta)}
+.mk{width:16px;height:3px;border-radius:2px;flex:0 0 auto;transition:transform var(--paso) var(--curva)}
+.mk.pt{width:9px;height:9px;border-radius:99px}
+.leyenda span.it:hover .mk{transform:scaleY(1.9)}
+.leyenda span.it:hover .mk.pt{transform:scale(1.35)}
+.bloque svg[id]{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.credito{font-size:10.5px;color:var(--tinta3);margin:12px auto 0;line-height:1.5;max-width:92ch;text-align:center}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+.trazo{transition:stroke-width var(--paso2) var(--curva)}
+.suave{opacity:0;animation:aparece .55s ease var(--retraso,.2s) forwards}
+.bloque:hover .trazo[data-i="0"]{stroke-width:3.1}
+.revelar{opacity:0;transform:translateY(16px)}
+.revelar.visible{opacity:1;transform:none;transition:opacity .55s var(--curva),transform .55s var(--curva)}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--tinta3);padding:0 9px 9px;border-bottom:1px solid var(--borde2)}
+td{padding:9px 9px;border-bottom:1px solid var(--borde)}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background-color var(--paso) ease,box-shadow var(--paso) var(--curva)}
+tbody tr:hover{background:rgba(33,146,196,.07);box-shadow:inset 2px 0 0 var(--azul)}
+.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sube{color:var(--sube);font-weight:600}
+.baja{color:var(--baja);font-weight:600}
+.bar{height:5px;border-radius:99px;display:block;min-width:3px;background:var(--barra-azul);
+  animation:crecer .6s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes crecer{from{transform:scaleX(0);transform-origin:left}to{transform:none}}
+.bar.n{background:rgba(255,255,255,.3)}
+.vacio{text-align:center;color:var(--tinta3);padding:32px 10px;font-size:13px}
+.corte{padding:16px 9px 7px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--tinta3)}
+.td .grupo{text-align:center;color:var(--tinta2);padding-bottom:5px;border-bottom:1px solid var(--borde)}
+.td thead tr:nth-child(2) th.num{text-align:center}
+.td .corta{border-left:1px solid var(--borde2)}
+.td thead tr:first-child th{border-bottom:0}
+.td thead tr:first-child .grupo{border-bottom:1px solid var(--borde)}
+.tabla-ancha{overflow-x:auto;overscroll-behavior-x:contain}
+@media (max-width:640px){
+  .td thead tr:first-child th:nth-child(2),.td tbody td:nth-child(2){display:none}
+}
+.td .flojo{color:var(--tinta2)}
+.td .flojo.sube,.td .flojo.baja{font-weight:600;opacity:.82}
+#perprod{min-width:150px}
+
+.tip{position:fixed;pointer-events:none;border-radius:12px;padding:10px 13px;font-size:12.5px;z-index:60;
+  white-space:nowrap;opacity:0;transition:opacity .1s;background:var(--panel2);border:1px solid var(--borde2);
+  color:var(--tinta);box-shadow:var(--sombra)}
+.tip b{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums}
+.tip .l{display:flex;align-items:center;gap:8px;margin-top:5px;color:var(--tinta2)}
+.tip .l b{margin-left:auto;padding-left:14px;color:var(--tinta)}
+
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  h1.grad{animation:none}
+  .suave{animation:none;opacity:1}
+  .revelar,.revelar.visible{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="env nav-in">
+    <a class="marca" href="https://bohozx.github.io/" aria-label="Inicio" data-i18n-aria="Inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 7.4 12 12 4 7.4z" fill="currentColor"/><path d="M4 7.4v9.2l8 4.6V12zM20 7.4v9.2l-8 4.6V12z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      <span>Daniel Oros</span>
+    </a>
+    <nav class="nav-links" aria-label="Secciones" data-i18n-aria="Secciones">
+      <a href="#inflacion" data-i18n="Por departamento">Por departamento</a>
+      <a href="#divisiones-ine" data-i18n="Por división">Por división</a>
+    </nav>
+    <div class="idioma" id="idioma" role="group" aria-label="Idioma" data-i18n-aria="Idioma"><button type="button" data-l="en" aria-pressed="false">EN</button><button type="button" data-l="es" aria-pressed="true">ES</button></div>
+    <a class="btn" href="#diario"><span class="largo" data-i18n="Índice de Precios de Consumo de Alta Frecuencia">Índice de Precios de Consumo de Alta Frecuencia</span><span class="corto">IPCAF</span></a>
+  </div>
+</header>
+
+<section class="portada" id="portada">
+  <div class="portada-media">
+    <canvas class="portada-onda" id="portada-onda" aria-hidden="true"></canvas>
+    <div class="portada-velo" aria-hidden="true"></div>
+    <canvas class="portada-picos" id="portada-picos" aria-hidden="true"></canvas>
+  </div>
+  <div class="env portada-txt">
+    <h1 class="grad" data-i18n="Precios e inflación">Precios e inflación</h1>
+    <p data-i18n-html="portadaTexto">La inflación de Bolivia en un solo lugar: el dato oficial del INE para los nueve
+      departamentos y las doce divisiones del IPC desde 2008, y un índice propio que sigue
+      los precios <b>día a día</b> en La Paz, Cochabamba y Santa Cruz.</p>
+    <div class="tablero" id="tarjetas"></div>
+  </div>
+</section>
+
+<main>
+<section class="sec" id="inflacion">
+  <div class="env">
+    <div class="sec-cab">
+      <p class="kicker" data-i18n="Dato oficial del INE">Dato oficial del INE</p>
+      <h2 class="grad" data-i18n="Inflación por departamento">Inflación por departamento</h2>
+    </div>
+
+    <div class="mandos">
+      <div class="seg" id="mapa-med" role="group" aria-label="Medida" data-i18n-aria="Medida"></div>
+      <div class="campo"><span class="etq" data-i18n="División">División</span><div class="sel" id="mapa-div"></div></div>
+      <div class="campo"><span class="etq" data-i18n="Mes">Mes</span><div class="sel" id="mapa-mes"></div></div>
+    </div>
+
+    <div class="mapa-rejilla">
+      <div class="caja mapa-caja">
+        <figure class="mapa" id="mapa" style="margin:0"></figure>
+        <div class="escala" id="escala"><i></i><span><b data-lo></b><b data-hi></b></span></div>
+      </div>
+      <div class="caja">
+        <div class="nacional" id="nacional">
+          <div class="et">Bolivia</div>
+          <span class="v">—</span>
+          <div class="p"></div>
+        </div>
+        <ol class="ranking" id="ranking"></ol>
+      </div>
+    </div>
+    <p class="nota" id="mapa-nota"></p>
+  </div>
+</section>
+
+<section class="sec" id="divisiones-ine">
+  <div class="env">
+    <div class="sec-cab">
+      <p class="kicker" data-i18n="Dato oficial del INE">Dato oficial del INE</p>
+      <h2 class="grad" data-i18n="Inflación por ciudad y división">Inflación por ciudad y división</h2>
+    </div>
+    <div class="mandos">
+      <div class="seg" id="mk-med" role="group" aria-label="Medida" data-i18n-aria="Medida"></div>
+      <div class="campo"><span class="etq" data-i18n="Ciudad">Ciudad</span><div class="sel" id="dv-ciudad"></div></div>
+      <div class="campo"><span class="etq" data-i18n="Mes">Mes</span><div class="sel" id="dv-mes"></div></div>
+    </div>
+    <div class="nacional mk-gen" id="dv-gen"><div class="et"></div><span class="v">—</span><div class="p"></div></div>
+    <svg class="mekko" id="mekko" height="380" role="img"
+      aria-label="Treemap de las 12 divisiones del IPC según su variación" data-i18n-aria="Treemap de las 12 divisiones del IPC según su variación"></svg>
+    <p class="nota" id="dv-nota"></p>
+  </div>
+</section>
+
+<section class="sec" id="diario">
+  <div class="env">
+    <div class="sec-cab">
+      <p class="kicker">IPCAF</p>
+      <h2 class="grad" data-i18n="Índice de Precios de Consumo de Alta Frecuencia">Índice de Precios de Consumo de Alta Frecuencia</h2>
+    </div>
+
+    <div class="mando">
+      <div class="controles">
+        <div class="campo" id="campo-ciudad"><span class="etq" data-i18n="Ciudad">Ciudad</span>
+          <div class="sel" id="ciudades"></div></div>
+        <div class="campo campo-ancho"><span class="etq" data-i18n="División">División</span>
+          <div class="sel" id="divisiones"></div></div>
+        <div class="campo"><span class="etq" data-i18n="Índice">Índice</span>
+          <div class="sel" id="metodos"></div></div>
+        <div class="campo" id="campo-ambito"><span class="etq" data-i18n="INE de">INE de</span>
+          <div class="sel" id="ambito"></div></div>
+        <div class="campo campo-ancho" id="campo-refine"><span class="etq" data-i18n="Comparar contra">Comparar contra</span>
+          <div class="sel" id="refine"></div></div>
+        <div class="campo"><span class="etq" data-i18n="Período">Período</span>
+          <div class="sel" id="rangos"></div></div>
+      </div>
+      <div class="campo" id="campo-fechas" hidden><span class="etq" data-i18n="Fechas exactas">Fechas exactas</span>
+        <div class="fechas">
+          <input type="date" id="desde" aria-label="desde" data-i18n-aria="desde">
+          <span aria-hidden="true">–</span>
+          <input type="date" id="hasta" aria-label="hasta" data-i18n-aria="hasta">
+        </div></div>
+    </div>
+
+    <p class="aviso" id="aviso" hidden></p>
+
+    <div class="lienzo">
+
+    <section class="bloque">
+      <div class="cab">
+        <h3 data-i18n="Variación a 12 meses, día a día">Variación a 12 meses, día a día</h3>
+        <span class="vivo"><i></i><span data-i18n="diario">diario</span></span>
+      </div>
+      <div class="leyenda" id="l1"></div>
+      <svg id="g1" height="430" role="img" aria-label="Variación a 12 meses diaria" data-i18n-aria="Variación a 12 meses diaria"
+        data-desc="Cada día contra el mismo día del año pasado: la lectura más fina, y la única
+          que aprovecha tener dato diario. El INE publica una vez al mes, así que sus puntos son
+          mensuales; esta línea se mueve todos los días y reacciona antes, pero también se sacude
+          con una oferta puntual o un feriado." data-i18n-desc="g1Desc"></svg>
+    </section>
+
+    <section class="bloque">
+      <div class="cab">
+        <h3 data-i18n="Cómo viene el mes, día a día">Cómo viene el mes, día a día</h3>
+        <span class="vivo"><i></i><span data-i18n="en curso">en curso</span></span>
+      </div>
+      <div class="leyenda" id="l5"></div>
+      <svg id="g5" height="380" role="img" aria-label="Acumulado del mes, día a día" data-i18n-aria="Acumulado del mes, día a día"
+        data-desc="Desde el cierre del mes anterior hasta cada día. Arranca de cero cada primero
+          y va sumando, así que se ve como dientes de sierra: cada diente es un mes. El día que el
+          mes cierra vale exactamente lo mismo que el punto mensual del gráfico siguiente." data-i18n-desc="g5Desc"></svg>
+    </section>
+
+    <section class="bloque">
+      <div class="cab">
+        <h3 data-i18n="Variación mensual">Variación mensual</h3>
+      </div>
+      <div class="leyenda" id="l2"></div>
+      <svg id="g2" height="380" role="img" aria-label="Variación mensual" data-i18n-aria="Variación mensual"
+        data-desc="Fin de mes contra fin del mes anterior, que es la que publica el INE. Cierre
+          contra cierre, sin mirar cuántos días trae el mes: abril compara su día 30 contra el 31
+          de marzo, y mayo su día 31 contra el 30 de abril. El último punto es provisional hasta
+          que el mes cierre." data-i18n-desc="g2Desc"></svg>
+    </section>
+
+    <section class="bloque">
+      <div class="cab">
+        <h3 data-i18n="Variación a 12 meses, comparable">Variación a 12 meses, comparable</h3>
+      </div>
+      <div class="leyenda" id="l3"></div>
+      <svg id="g3" height="380" role="img" aria-label="Variación a 12 meses comparable" data-i18n-aria="Variación a 12 meses comparable"></svg>
+    </section>
+
+    <section class="bloque">
+      <h3 data-i18n="Divisiones, ordenadas por cuánto subieron">Divisiones, ordenadas por cuánto subieron</h3>
+      <p class="sub" id="sd"></p>
+      <div class="tabla-ancha"><table id="td" class="td"></table></div>
+    </section>
+
+    <section class="bloque">
+      <h3 data-i18n="Productos que se movieron">Productos que se movieron</h3>
+      <div class="cab cab-sub">
+        <p class="sub" id="sp"></p>
+        <div class="sel" id="perprod" hidden></div>
+      </div>
+      <table id="tp"></table>
+    </section>
+
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="tip" id="tip"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+
+const TEXTOS = {
+  "es": {
+    "Precios e inflación": "Precios e inflación",
+    "Por departamento": "Por departamento",
+    "Por división": "Por división",
+    "Índice de Precios de Consumo de Alta Frecuencia": "Índice de Precios de Consumo de Alta Frecuencia",
+    "Dato oficial del INE": "Dato oficial del INE",
+    "Inflación por departamento": "Inflación por departamento",
+    "Inflación por ciudad y división": "Inflación por ciudad y división",
+    "Mensual": "Mensual",
+    "Acumulada": "Acumulada",
+    "12 meses": "12 meses",
+    "variación mensual": "variación mensual",
+    "variación acumulada en el año": "variación acumulada en el año",
+    "variación a 12 meses": "variación a 12 meses",
+    "División": "División",
+    "Mes": "Mes",
+    "Ciudad": "Ciudad",
+    "Índice": "Índice",
+    "INE de": "INE de",
+    "Comparar contra": "Comparar contra",
+    "Período": "Período",
+    "Fechas exactas": "Fechas exactas",
+    "desde": "desde",
+    "hasta": "hasta",
+    "Índice general": "Índice general",
+    "Todas": "Todas",
+    "Los 3": "Los 3",
+    "Mismas divisiones": "Mismas divisiones",
+    "6 meses": "6 meses",
+    "1 año": "1 año",
+    "2 años": "2 años",
+    "Todo": "Todo",
+    "Personalizado": "Personalizado",
+    "Variación": "Variación",
+    "Peso en la canasta": "Peso en la canasta",
+    "peso de la ciudad en el IPC nacional": "peso de la ciudad en el IPC nacional",
+    "El INE publica la {medida} desde {fecha}.": "El INE publica la {medida} desde {fecha}.",
+    "más adelante": "más adelante",
+    "Sin dato para este mes.": "Sin dato para este mes.",
+    "Fuente: Instituto Nacional de Estadística (INE).": "Fuente: Instituto Nacional de Estadística (INE).",
+    "Fuente: Instituto Nacional de Estadística (INE) y estimación propia.": "Fuente: Instituto Nacional de Estadística (INE) y estimación propia.",
+    "Base 1-oct-2024 = 100": "Base 1-oct-2024 = 100",
+    "diario": "diario",
+    "en curso": "en curso",
+    "Acumulado del mes": "Acumulado del mes",
+    "Variación a 12 meses, día a día": "Variación a 12 meses, día a día",
+    "Cómo viene el mes, día a día": "Cómo viene el mes, día a día",
+    "Variación mensual": "Variación mensual",
+    "Variación a 12 meses, comparable": "Variación a 12 meses, comparable",
+    "Divisiones, ordenadas por cuánto subieron": "Divisiones, ordenadas por cuánto subieron",
+    "Productos que se movieron": "Productos que se movieron",
+    "índice general (12 divisiones)": "índice general (12 divisiones)",
+    "mismas {n} divisiones": "mismas {n} divisiones",
+    "en lo que va de {mes}": "en lo que va de {mes}",
+    "mes de {mes}": "mes de {mes}",
+    "acumulado desde el cierre anterior · <b>provisional</b>": "acumulado desde el cierre anterior · <b>provisional</b>",
+    "mes cerrado": "mes cerrado",
+    "INE oficial · 12 meses": "INE oficial · 12 meses",
+    "INE oficial · mensual": "INE oficial · mensual",
+    "IPCAF · 12 meses comparable": "IPCAF · 12 meses comparable",
+    "cierre contra cierre, como el INE": "cierre contra cierre, como el INE",
+    "brecha": "brecha",
+    "mes en curso": "mes en curso",
+    "IPCAF · 12 meses · mes cerrado": "IPCAF · 12 meses · mes cerrado",
+    "IPCAF · mes anterior": "IPCAF · mes anterior",
+    "a <b>{fecha}</b>": "a <b>{fecha}</b>",
+    "al <b>{fecha}</b>": "al <b>{fecha}</b>",
+    " · a <b>{fecha}</b>": " · a <b>{fecha}</b>",
+    "mensual": "mensual",
+    "No hay divisiones acá.": "No hay divisiones acá.",
+    "Variación a 12 meses": "Variación a 12 meses",
+    " al {fecha}": " al {fecha}",
+    ", contra el INE del último mes. ": ", contra el INE del último mes. ",
+    "La mensual es de {mes}, el último mes cerrado, para el IPCAF y para el INE. ": "La mensual es de {mes}, el último mes cerrado, para el IPCAF y para el INE. ",
+    "La brecha es la resta de las dos columnas de su izquierda.": "La brecha es la resta de las dos columnas de su izquierda.",
+    "en el día": "en el día",
+    "en el mes": "en el mes",
+    "en 12 meses": "en 12 meses",
+    "día": "día",
+    "mes": "mes",
+    "índice": "índice",
+    "Producto": "Producto",
+    "Los que más bajaron": "Los que más bajaron",
+    "Cambio del índice de cada producto {periodo}": "Cambio del índice de cada producto {periodo}",
+    ", dentro de {division}.": ", dentro de {division}.",
+    "Ningún producto se movió acá.": "Ningún producto se movió acá.",
+    "esta serie no está en datos.json": "esta serie no está en datos.json",
+    "sin datos en este rango": "sin datos en este rango",
+    "no pude cargar datos.json": "no pude cargar datos.json",
+    "no pude cargar el dato del INE": "no pude cargar el dato del INE",
+    "no pude cargar el mapa del INE por departamento": "no pude cargar el mapa del INE por departamento",
+    "Secciones": "Secciones",
+    "Inicio": "Inicio",
+    "Medida": "Medida",
+    "Idioma": "Idioma",
+    "Eje central": "Eje central",
+    "Mapa de Bolivia por departamento": "Mapa de Bolivia por departamento",
+    "Treemap de las 12 divisiones del IPC según su variación": "Treemap de las 12 divisiones del IPC según su variación",
+    "Variación a 12 meses diaria": "Variación a 12 meses diaria",
+    "Acumulado del mes, día a día": "Acumulado del mes, día a día",
+    "Variación a 12 meses comparable": "Variación a 12 meses comparable",
+    "Bolivia entera (9 ciudades)": "Bolivia entera (9 ciudades)",
+    "nacional": "nacional",
+    "de esta ciudad": "de esta ciudad",
+    "g1Desc": "Cada día contra el mismo día del año pasado: la lectura más fina, y la única\n          que aprovecha tener dato diario. El INE publica una vez al mes, así que sus puntos son\n          mensuales; esta línea se mueve todos los días y reacciona antes, pero también se sacude\n          con una oferta puntual o un feriado.",
+    "g5Desc": "Desde el cierre del mes anterior hasta cada día. Arranca de cero cada primero\n          y va sumando, así que se ve como dientes de sierra: cada diente es un mes. El día que el\n          mes cierra vale exactamente lo mismo que el punto mensual del gráfico siguiente.",
+    "g2Desc": "Fin de mes contra fin del mes anterior, que es la que publica el INE. Cierre\n          contra cierre, sin mirar cuántos días trae el mes: abril compara su día 30 contra el 31\n          de marzo, y mayo su día 31 contra el 30 de abril. El último punto es provisional hasta\n          que el mes cierre.",
+    "portadaTexto": "La inflación de Bolivia en un solo lugar: el dato oficial del INE para los nueve\n      departamentos y las doce divisiones del IPC desde 2008, y un índice propio que sigue\n      los precios <b>día a día</b> en La Paz, Cochabamba y Santa Cruz.",
+    "descripcion": "Precios e inflación en Bolivia: inflación oficial por departamento y por división, e Índice de Precios de Consumo de Alta Frecuencia con precios diarios de La Paz, Cochabamba y Santa Cruz. Fuente: Instituto Nacional de Estadística (INE) y estimación propia.",
+    "producto12Meses": "12 meses",
+    "g3Inicio": "Fin de mes contra fin del mismo mes del año pasado, igual que el INE: la única comparable uno a uno. ",
+    "g3Division": "Es esta división contra la misma división del INE en {donde}, así que la diferencia que quede es de dónde sale el precio, no de qué se mide.",
+    "g3General": "La referencia es el índice general del INE en {donde}, con 12 divisiones: incluye alquiler, transporte, educación y restaurantes, que acá no se miden, así que la brecha es casi toda composición y no precios.",
+    "g3Mismas": "La referencia es el INE de {donde} rearmado con las mismas {n} divisiones y los mismos pesos, que aísla la única diferencia real: el INE releva mercados, tiendas de barrio y servicios, y esto es un supermercado. Su índice general {ambito} marca {valor}."
+  },
+  "en": {
+    "Precios e inflación": "Prices and inflation",
+    "Por departamento": "By department",
+    "Por división": "By division",
+    "Índice de Precios de Consumo de Alta Frecuencia": "High-Frequency Consumer Price Index",
+    "Dato oficial del INE": "Official INE data",
+    "Inflación por departamento": "Inflation by department",
+    "Inflación por ciudad y división": "Inflation by city and division",
+    "Mensual": "Monthly",
+    "Acumulada": "Year to date",
+    "12 meses": "12-month",
+    "variación mensual": "monthly change",
+    "variación acumulada en el año": "year-to-date change",
+    "variación a 12 meses": "12-month change",
+    "División": "Division",
+    "Mes": "Month",
+    "Ciudad": "City",
+    "Índice": "Index",
+    "INE de": "INE for",
+    "Comparar contra": "Compare against",
+    "Período": "Period",
+    "Fechas exactas": "Exact dates",
+    "desde": "from",
+    "hasta": "to",
+    "Índice general": "General index",
+    "Todas": "All",
+    "Los 3": "All 3",
+    "Mismas divisiones": "Same divisions",
+    "6 meses": "6 months",
+    "1 año": "1 year",
+    "2 años": "2 years",
+    "Todo": "All",
+    "Personalizado": "Custom",
+    "Variación": "Change",
+    "Peso en la canasta": "Basket weight",
+    "peso de la ciudad en el IPC nacional": "city weight in the national CPI",
+    "El INE publica la {medida} desde {fecha}.": "INE publishes the {medida} since {fecha}.",
+    "más adelante": "later",
+    "Sin dato para este mes.": "No data for this month.",
+    "Fuente: Instituto Nacional de Estadística (INE).": "Source: National Institute of Statistics (INE).",
+    "Fuente: Instituto Nacional de Estadística (INE) y estimación propia.": "Source: National Institute of Statistics (INE) and own estimates.",
+    "Base 1-oct-2024 = 100": "Base Oct 1, 2024 = 100",
+    "diario": "daily",
+    "en curso": "in progress",
+    "Acumulado del mes": "Month to date",
+    "Variación a 12 meses, día a día": "12-month change, day by day",
+    "Cómo viene el mes, día a día": "Month to date, day by day",
+    "Variación mensual": "Monthly change",
+    "Variación a 12 meses, comparable": "Comparable 12-month change",
+    "Divisiones, ordenadas por cuánto subieron": "Divisions, ranked by how much they rose",
+    "Productos que se movieron": "Products that moved",
+    "índice general (12 divisiones)": "general index (12 divisions)",
+    "mismas {n} divisiones": "same {n} divisions",
+    "en lo que va de {mes}": "{mes} to date",
+    "mes de {mes}": "{mes}",
+    "acumulado desde el cierre anterior · <b>provisional</b>": "since the previous close · <b>provisional</b>",
+    "mes cerrado": "closed month",
+    "INE oficial · 12 meses": "Official INE · 12-month",
+    "INE oficial · mensual": "Official INE · monthly",
+    "IPCAF · 12 meses comparable": "IPCAF · comparable 12-month",
+    "cierre contra cierre, como el INE": "close to close, like the INE",
+    "brecha": "gap",
+    "mes en curso": "month in progress",
+    "IPCAF · 12 meses · mes cerrado": "IPCAF · 12-month · closed month",
+    "IPCAF · mes anterior": "IPCAF · previous month",
+    "a <b>{fecha}</b>": "as of <b>{fecha}</b>",
+    "al <b>{fecha}</b>": "as of <b>{fecha}</b>",
+    " · a <b>{fecha}</b>": " · as of <b>{fecha}</b>",
+    "mensual": "monthly",
+    "No hay divisiones acá.": "No divisions here.",
+    "Variación a 12 meses": "12-month change",
+    " al {fecha}": " as of {fecha}",
+    ", contra el INE del último mes. ": ", against the INE's latest month. ",
+    "La mensual es de {mes}, el último mes cerrado, para el IPCAF y para el INE. ": "The monthly change is for {mes}, the last closed month, for both the IPCAF and the INE. ",
+    "La brecha es la resta de las dos columnas de su izquierda.": "The gap is the difference between the two columns to its left.",
+    "en el día": "on the day",
+    "en el mes": "this month",
+    "en 12 meses": "over 12 months",
+    "día": "day",
+    "mes": "month",
+    "índice": "index",
+    "Producto": "Product",
+    "Los que más bajaron": "Biggest declines",
+    "Cambio del índice de cada producto {periodo}": "Change in each product's index {periodo}",
+    ", dentro de {division}.": ", within {division}.",
+    "Ningún producto se movió acá.": "No product moved here.",
+    "esta serie no está en datos.json": "this series is not in datos.json",
+    "sin datos en este rango": "no data in this range",
+    "no pude cargar datos.json": "could not load datos.json",
+    "no pude cargar el dato del INE": "could not load INE data",
+    "no pude cargar el mapa del INE por departamento": "could not load the INE map by department",
+    "Secciones": "Sections",
+    "Inicio": "Home",
+    "Medida": "Measure",
+    "Idioma": "Language",
+    "Eje central": "Central axis",
+    "Mapa de Bolivia por departamento": "Map of Bolivia by department",
+    "Treemap de las 12 divisiones del IPC según su variación": "Treemap of the 12 CPI divisions by their change",
+    "Variación a 12 meses diaria": "Daily 12-month change",
+    "Acumulado del mes, día a día": "Month to date, day by day",
+    "Variación a 12 meses comparable": "Comparable 12-month change",
+    "Bolivia entera (9 ciudades)": "All of Bolivia (9 cities)",
+    "nacional": "national",
+    "de esta ciudad": "for this city",
+    "g1Desc": "Each day against the same day last year: the most detailed reading, and the only one that takes advantage of daily data. INE publishes once a month, so its points are monthly; this line moves every day and reacts sooner, but it can also jump because of a one-off offer or a holiday.",
+    "g5Desc": "From the previous month’s close to each day. It starts at zero on the first of every month and adds up, so it looks like saw teeth: each tooth is a month. On the day the month closes, it is exactly the same as the monthly point in the next chart.",
+    "g2Desc": "Month end against the previous month end, which is what INE publishes. Close to close, regardless of how many days the month has: April compares its 30th with March 31, and May its 31st with April 30. The last point is provisional until the month closes.",
+    "portadaTexto": "Inflation in Bolivia in one place: official INE data for the nine departments and the twelve CPI divisions since 2008, and an in-house index that tracks prices <b>day by day</b> in La Paz, Cochabamba and Santa Cruz.",
+    "descripcion": "Prices and inflation in Bolivia: official inflation by department and division, and a High-Frequency Consumer Price Index with daily prices from La Paz, Cochabamba and Santa Cruz. Source: National Institute of Statistics (INE) and own estimates.",
+    "producto12Meses": "12 months",
+    "g3Inicio": "Month end against the end of the same month last year, just like INE: the only one that can be compared one to one. ",
+    "g3Division": "This division is compared with the same INE division in {donde}, so any remaining difference comes from where the price is collected, rather than what is measured.",
+    "g3General": "The reference is INE’s general index in {donde}, with 12 divisions: it includes rent, transport, education and restaurants, which are not measured here, so the gap is almost entirely due to composition rather than prices.",
+    "g3Mismas": "The reference is the INE index for {donde}, rebuilt with the same {n} divisions and the same weights, isolating the only real difference: INE surveys markets, neighborhood shops and services, while this is a supermarket. Its general index {ambito} stands at {valor}."
+  }
+};
+let idiomaActual = (() => {
+  try { const valor = localStorage.getItem("idioma"); return valor === "en" ? "en" : "es"; }
+  catch(e) { return "es"; }
+})();
+const texto = (clave, valores={}) => TEXTOS[idiomaActual][clave].replace(/\{(\w+)\}/g,
+  (marca, nombre) => Object.prototype.hasOwnProperty.call(valores, nombre) ? valores[nombre] : marca);
+const DIV_EN = {"0": "General index", "1": "Food and non-alcoholic beverages", "2": "Alcoholic beverages and tobacco", "3": "Clothing and footwear", "4": "Housing and utilities", "5": "Furnishings and household goods and services", "6": "Health", "7": "Transport", "8": "Communications", "9": "Recreation and culture", "10": "Education", "11": "Food and drink away from home", "12": "Miscellaneous goods and services"};
+const DIV_CORTA_EN = {"1": "Food", "2": "Alcohol and tobacco", "3": "Clothing", "4": "Housing", "5": "Household", "6": "Health", "7": "Transport", "8": "Communications", "9": "Recreation", "10": "Education", "11": "Restaurants", "12": "Miscellaneous"};
+const CAPITAL_EN = {"chuquisaca": "Sucre", "la_paz": "La Paz metro area", "cochabamba": "Kanata Metropolitan Region", "oruro": "Oruro", "potosi": "Potosí", "tarija": "Tarija", "santa_cruz": "Santa Cruz metro area", "beni": "Trinidad", "pando": "Cobija"};
+const divisionNom = (k, original) => limpio(idiomaActual === "en" ? DIV_EN[k] : original);
+const metodoNom = k => DATOS.metodos[k];
+function aplicarTextos(){
+  document.documentElement.lang = idiomaActual;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = texto(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = texto(el.dataset.i18nHtml); });
+  for(const [dato, atributo] of [["i18nAria", "aria-label"], ["i18nContent", "content"], ["i18nDesc", "data-desc"]]){
+    document.querySelectorAll(`[data-${dato.replace(/[A-Z]/g, c => "-"+c.toLowerCase())}]`)
+      .forEach(el => { el.setAttribute(atributo, texto(el.dataset[dato])); });
+  }
+  document.querySelectorAll("#idioma button").forEach(b => {
+    b.setAttribute("aria-pressed", String(b.dataset.l === idiomaActual));
+  });
+}
+function mensaje(id, clave){
+  const el = $(id); el.dataset.i18n = clave; el.textContent = texto(clave);
+}
+function cambiarIdioma(valor){
+  idiomaActual = valor === "en" ? "en" : "es";
+  try { localStorage.setItem("idioma", idiomaActual); } catch(e) {}
+  aplicarTextos();
+  SELS.forEach(s => s.sinc());
+  SEGS.forEach(s => s.sinc());
+  if(DATOS) pintar();
+  if($("#mapa svg")) pintarMapa();
+  if(INE9) pintarDivisionesINE();
+  document.querySelectorAll(".credito").forEach(el => { el.textContent = creditoTexto(); });
+  $("#tip").style.opacity = 0;
+}
+$("#idioma").onclick = e => {
+  const boton = e.target.closest("button[data-l]");
+  if(boton) cambiarIdioma(boton.dataset.l);
+};
+aplicarTextos();
+
+
+const D = {ciudad:"TRES", division:"TOTAL", metodo:"aritmetica",
+           ambito:"nacional", refine:"general", desde:null, hasta:null, rango:"12m",
+           perProd:"vm"};
+let DATOS = null;
+
+const COLOR = {geometrica:"var(--m0)", intermedia:"var(--m1)", aritmetica:"var(--m2)"};
+const metodoDeVista = () => D.ciudad==="TRES" && D.division==="TOTAL" ? "aritmetica" : "geometrica";
+const reponerMetodo = () => { if(D.metodo!=="todos") D.metodo = metodoDeVista(); };
+
+const fuenteTexto = () => texto("Fuente: Instituto Nacional de Estadística (INE) y estimación propia.");
+const creditoTexto = () => `${fuenteTexto()} · ${texto("Base 1-oct-2024 = 100")} · INE base 2016 = 100`;
+const REMOTO = "https://bohozx.github.io/IPCAF/";
+
+const traer = n => {
+  const pedir = u => fetch(u, {cache:"no-cache"}).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); });
+  return pedir(n).catch(() => pedir(REMOTO + n));
+};
+
+function creditos(){
+  document.querySelectorAll("section.bloque").forEach(sec => {
+    if(!sec.querySelector("svg[id]")) return;
+    const p = document.createElement("p");
+    p.className = "credito"; p.textContent = creditoTexto();
+    sec.appendChild(p);
+  });
+}
+const limpio = t => (t || "").replace(/\s+/g, " ").trim()
+  .replace(/[<>&]/g, c => ({"<":"&lt;", ">":"&gt;", "&":"&amp;"}[c]));
+
+const FIJOS = {};
+const fijo = (v,n) => (FIJOS[n] ??= new Intl.NumberFormat("en-US",
+  {minimumFractionDigits:n, maximumFractionDigits:n, useGrouping:false})).format(v);
+const fmt = (v,n=2) => v==null||!isFinite(v) ? "—" : (v>=0?"+":"−")+fijo(Math.abs(v),n)+"%";
+const fmtS = (v,n=2) => v==null||!isFinite(v) ? "—" : (v>=0?"+":"−")+fijo(Math.abs(v),n);
+const fmtN = (v,n=2) => v==null||!isFinite(v) ? "—" : fijo(v,n);
+const dia = f => new Date(f+"T00:00:00");
+
+traer("datos.json").then(d=>{DATOS=d; arrancar();})
+  .catch(()=>{ const a=$("#aviso");
+    mensaje("#aviso", "no pude cargar datos.json"); a.hidden=false; });
+
+const ICO = d => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+  stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+  aria-hidden="true">${d}</svg>`;
+const ICONOS = {
+  TOTAL: ICO('<rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/>'
+    + '<rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/>'
+    + '<rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/>'
+    + '<rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/>'),
+  "1":  ICO('<path d="M5.5 8h13l-1.2 11a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.8Z"/>'
+    + '<path d="M9 8V5.8a3 3 0 0 1 6 0V8"/>'),
+  "2":  ICO('<path d="M7.5 3.5h9l-.7 5.6a3.8 3.8 0 0 1-7.6 0Z"/><path d="M12 13v7.5"/>'
+    + '<path d="M8.5 20.5h7"/>'),
+  "5":  ICO('<path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.8 9.2V20h12.4V9.2"/>'
+    + '<path d="M10 20v-5h4v5"/>'),
+  "9":  ICO('<path d="M9.5 18V6.2l9-1.7v11.2"/><circle cx="7" cy="18" r="2.5"/>'
+    + '<circle cx="16" cy="15.7" r="2.5"/>'),
+  "12": ICO('<path d="M11.4 3.6h8.9v8.9l-8.6 8.6a1.7 1.7 0 0 1-2.4 0l-6.5-6.5a1.7 1.7 0 0 1 0-2.4Z"/>'
+    + '<circle cx="16.4" cy="7.5" r="1.35"/>'),
+  ciudad: ICO('<path d="M12 21s6.6-5.9 6.6-10.4A6.6 6.6 0 0 0 5.4 10.6C5.4 15.1 12 21 12 21Z"/>'
+    + '<circle cx="12" cy="10.4" r="2.4"/>'),
+  mes: ICO('<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+};
+const FLECHA = `<svg class="flecha" viewBox="0 0 24 24" width="13" height="13" fill="none"
+  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+  aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>`;
+
+const NOMBRE_CIUDAD = {TRES:"Eje central"};
+const ciudadNom = k => k === "TRES" ? texto(NOMBRE_CIUDAD[k]) : DATOS.ciudades[k];
+
+const SELS = [];
+const SEGS = [];
+
+function armarSel(id, opciones, leer, escribir){
+  const cont = $(id), cara = document.createElement("button"),
+        lista = document.createElement("div");
+  cara.type = "button"; cara.className = "sel-cara";
+  cara.setAttribute("aria-haspopup", "listbox");
+  cara.setAttribute("aria-expanded", "false");
+  lista.className = "sel-lista"; lista.setAttribute("role", "listbox"); lista.hidden = true;
+  cont.replaceChildren(cara, lista);
+  const ops = typeof opciones === "function" ? opciones : () => opciones;
+
+  const cerrar = () => { lista.hidden = true; cara.setAttribute("aria-expanded", "false"); };
+  const abrir = () => {
+    SELS.forEach(s => s.cerrar());
+    lista.hidden = false; cara.setAttribute("aria-expanded", "true");
+    const foco = lista.querySelector('[aria-selected="true"]') || lista.firstElementChild;
+    if(foco) foco.focus();
+  };
+  cara.onclick = e => { e.stopPropagation(); lista.hidden ? abrir() : cerrar(); };
+  lista.onclick = e => { const b = e.target.closest("button[data-k]"); if(!b) return;
+    e.stopPropagation(); cerrar(); cara.focus(); escribir(b.dataset.k); };
+  cont.onkeydown = e => {
+    if(e.key === "Escape"){ cerrar(); cara.focus(); return; }
+    if(lista.hidden) return;
+    const bs = [...lista.querySelectorAll("button")], i = bs.indexOf(document.activeElement);
+    if(e.key === "ArrowDown"){ e.preventDefault(); bs[Math.min(i + 1, bs.length - 1)].focus(); }
+    if(e.key === "ArrowUp"){ e.preventDefault(); bs[Math.max(i - 1, 0)].focus(); }
+  };
+
+  const sinc = () => {
+    const k = String(leer());
+    let elegida = "";
+    lista.innerHTML = ops().map(([ok, txt, ic]) => {
+      const es = String(ok) === k;
+      const cuerpo = (ic ? `<span class="sel-ic">${ic}</span>` : "")
+                   + `<span class="sel-txt">${txt}</span>`;
+      if(es) elegida = cuerpo;
+      return `<button type="button" role="option" data-k="${ok}"
+        aria-selected="${es}">${cuerpo}</button>`;
+    }).join("");
+    cara.innerHTML = (elegida || `<span class="sel-txt">—</span>`) + FLECHA;
+  };
+
+  const api = {cerrar, sinc};
+  SELS.push(api);
+  return api;
+}
+addEventListener("click", () => SELS.forEach(s => s.cerrar()));
+
+function armarSeg(id, opciones, leer, escribir){
+  const cont = $(id);
+  const sinc = () => {
+    const k = String(leer());
+    cont.innerHTML = opciones().map(([ok, txt]) =>
+      `<button type="button" data-k="${ok}" aria-pressed="${String(ok) === k}">${txt}</button>`).join("");
+  };
+  cont.onclick = e => { const b = e.target.closest("button[data-k]"); if(!b) return;
+    escribir(b.dataset.k); sinc(); };
+  sinc();
+  const api = {sinc};
+  SEGS.push(api);
+  return api;
+}
+
+function arrancar(){
+  armarSel("#ciudades",
+    () => Object.keys(DATOS.ciudades).map(k => [k, ciudadNom(k), ICONOS.ciudad]),
+    () => D.ciudad, k => { D.ciudad = k; reponerMetodo(); pintar(); });
+
+  armarSel("#divisiones",
+    () => [["TOTAL", texto("Todas"), ICONOS.TOTAL]].concat(
+      Object.entries(DATOS.divisiones).map(([k, v]) => [k, divisionNom(k, v), ICONOS[k]])),
+    () => D.division, k => { D.division = k; reponerMetodo(); pintar(); });
+
+  armarSel("#metodos",
+    () => Object.keys(DATOS.metodos).map(k => [k, metodoNom(k)]).concat([["todos", texto("Los 3")]]),
+    () => D.metodo, k => { D.metodo = k; pintar(); });
+
+  armarSel("#ambito",
+    () => [["local", ciudadNom(D.ciudad)]]
+      .concat(DATOS.ine_nacional ? [["nacional", "Bolivia"]] : []),
+    () => D.ambito, k => { D.ambito = k; pintar(); });
+
+  armarSel("#refine",
+    () => [["mismas", texto("Mismas divisiones")], ["general", texto("Índice general")]],
+    () => D.refine, k => { D.refine = k; pintar(); });
+
+  armarSel("#rangos",
+    () => [["6m", texto("6 meses")], ["12m", texto("1 año")], ["24m", texto("2 años")], ["todo", texto("Todo")],
+     ["propio", texto("Personalizado")]],
+    () => D.rango || "propio",
+    k => { if(k !== "propio") rango(k); else D.rango = null; pintar(); });
+
+  armarSel("#perprod", () => periodosProd().map(o => [o.k, o.et]),
+    () => D.perProd, k => { D.perProd = k; tablaProd(); SELS.forEach(s=>s.sinc()); });
+
+  $("#desde").onchange = $("#hasta").onchange = () => {
+    D.desde=$("#desde").value; D.hasta=$("#hasta").value; D.rango=null; pintar(); };
+
+  rango("12m"); pintar(); creditos(); revelar();
+}
+
+function rango(r){
+  const f = DATOS.fechas_d;
+  D.hasta = f[f.length-1]; D.rango = r;
+  if(r==="todo"){ D.desde = "2018-01-31"; return; }
+  const x = dia(D.hasta); x.setMonth(x.getMonth() - parseInt(r));
+  D.desde = x.toISOString().slice(0,10);
+}
+
+const enR = p => p.filter(([f]) => f>=D.desde && f<=D.hasta);
+const eje = k => (k==="d12"||k==="d30"||k==="niv"||k==="mtd") ? DATOS.fechas_d : DATOS.fechas_m;
+const zip = (e,a) => a ? e.map((f,i)=>[f,a[i]]).filter(q=>q[1]!==null) : [];
+const propioDe = (m,k) => { const s=(DATOS.propio[D.ciudad][m]||{})[D.division];
+  return s ? zip(eje(k), s[k]) : []; };
+const base = () => D.metodo==="todos" ? metodoDeVista() : D.metodo;
+const propio = k => propioDe(base(), k);
+const serieINE = () => (D.division==="TOTAL" && D.refine==="general") ? "GENERAL" : D.division;
+const fuenteINE = () => (D.ambito==="nacional" && DATOS.ine_nacional)
+  ? DATOS.ine_nacional : (DATOS.ine[D.ciudad] || {});
+const ine = k => zip(DATOS.fechas_m, (fuenteINE()[serieINE()] || {})[k]);
+const ult = a => a.length ? a[a.length-1] : [null,null];
+const visibles = () => D.metodo==="todos"
+  ? [base()].concat(Object.keys(DATOS.metodos).filter(m => m!==base())) : [D.metodo];
+
+const etqINE = () => {
+  const donde = D.ambito==="nacional" ? "Bolivia" : ciudadNom(D.ciudad);
+  if(D.division!=="TOTAL") return `INE · ${donde}`;
+  return D.refine==="general"
+    ? `INE · ${donde} · ${texto("índice general (12 divisiones)")}`
+    : `INE · ${donde} · ${texto("mismas {n} divisiones", {n:DATOS.en_total.length})}`;
+};
+
+const descINE = () => {
+  const donde = D.ambito==="nacional" ? "Bolivia" : ciudadNom(D.ciudad);
+  if(D.division!=="TOTAL") return `${donde} · ${divisionNom(D.division, DATOS.divisiones[D.division])}`;
+  return D.refine==="general"
+    ? `${donde} · ${texto("índice general (12 divisiones)")}`
+    : `${donde} · ${texto("mismas {n} divisiones", {n:DATOS.en_total.length})}`;
+};
+
+function pintar(){
+  const soloTotal = D.division==="TOTAL";
+  if(!soloTotal && D.refine==="general") D.refine="mismas";
+  $("#campo-refine").hidden = !soloTotal;
+
+  const ejeCentral = D.ciudad==="TRES";
+  if(!ejeCentral) D.ambito="local";
+  const campoAmbito = $("#campo-ambito");
+  const yaEstaba = !campoAmbito.hidden;
+  campoAmbito.hidden = !ejeCentral;
+  if(ejeCentral && !yaEstaba){
+    campoAmbito.classList.remove("entra");
+    void campoAmbito.offsetWidth;
+    campoAmbito.classList.add("entra");
+  }
+
+  const campoFechas = $("#campo-fechas");
+  const fechasAntes = !campoFechas.hidden;
+  campoFechas.hidden = !!D.rango;
+  if(!D.rango && !fechasAntes){
+    campoFechas.classList.remove("entra");
+    void campoFechas.offsetWidth;
+    campoFechas.classList.add("entra");
+  }
+  $("#perprod").hidden = periodosProd().length < 2;
+
+  SELS.forEach(s=>s.sinc());
+  $("#desde").value=D.desde; $("#hasta").value=D.hasta;
+
+  tarjetas(); g1(); g5(); g2(); g3(); tablaDiv(); tablaProd();
+}
+
+const nombreMes = f => f
+  ? dia(f).toLocaleDateString(idiomaActual,{month:"long",year:"numeric"}) : null;
+
+function tarjetas(){
+  const sMen  = enR(propio("men"));
+  const sA12  = enR(propio("a12"));
+  const sIneA = enR(ine("a12"));
+  const sIneM = enR(ine("men"));
+
+  const a12=ult(sA12), iA=ult(sIneA), iM=ult(sIneM), men=ult(sMen);
+
+  const cerrado = DATOS.ultimo_cerrado;
+  const enCurso = men[0] && cerrado && men[0] > cerrado;
+  const mesNom = men[0] ? dia(men[0]).toLocaleDateString(idiomaActual,{month:"long"}) : "";
+  const a12C = ult(cerrado ? sA12.filter(q => q[0] <= cerrado) : sA12);
+  const mesPrev = ult(cerrado ? sMen.filter(q => q[0] <= cerrado) : sMen);
+  const iC = sIneA.find(q => q[0] === a12C[0]);
+  const br = (a12C[1]!=null && iC && iC[1]!=null) ? a12C[1]-iC[1] : null;
+  const fechaA12 = a12[0]
+    ? dia(a12[0]).toLocaleDateString(idiomaActual,{day:"numeric",month:"long",year:"numeric"}) : null;
+
+  const cifra = (v, unidad="%") =>
+    `<div class="n"><span class="v" data-v="${
+        v==null||!isFinite(v)?"":v}" data-f="p">${fmtS(v)}</span
+      ><span class="u">${unidad}</span></div>`;
+
+  $("#tarjetas").innerHTML = `
+    <div class="tj foco"><div class="et">${texto("IPCAF · 12 meses comparable")}</div>
+      ${cifra(a12[1])}
+      <div class="p">${fechaA12 ? texto("al <b>{fecha}</b>", {fecha:fechaA12}) + "<br>" : ""}${texto("cierre contra cierre, como el INE")}${
+        enCurso ? `<span class="q">${texto("mes en curso")}</span>` : ""}</div></div>
+
+    <div class="tj"><div class="et">${texto("IPCAF · 12 meses · mes cerrado")}</div>
+      ${cifra(a12C[1])}
+      <div class="p">${nombreMes(a12C[0]) ? texto("a <b>{fecha}</b>", {fecha:nombreMes(a12C[0])}) : "—"}${
+        br!=null ? ` · ${texto("brecha")} <b>${fmtS(br)} pp</b>` : ""}</div></div>
+
+    <div class="tj"><div class="et">${texto("IPCAF · mes anterior")}</div>
+      ${cifra(mesPrev[1])}
+      <div class="p">${nombreMes(mesPrev[0])
+        ? texto("mes de {mes}", {mes:`<b>${nombreMes(mesPrev[0])}</b>`}) : "—"}</div></div>
+
+    <div class="tj"><div class="et">${enCurso ? texto("en lo que va de {mes}", {mes:mesNom}) : texto("mes de {mes}", {mes:mesNom})}</div>
+      ${cifra(men[1])}
+      <div class="p">${enCurso ? texto("acumulado desde el cierre anterior · <b>provisional</b>")
+                               : texto("mes cerrado")}</div></div>
+
+    <div class="tj"><div class="et">${texto("INE oficial · 12 meses")}</div>
+      ${cifra(iA[1])}
+      <div class="p">${descINE()}${
+        nombreMes(iA[0]) ? texto(" · a <b>{fecha}</b>", {fecha:nombreMes(iA[0])}) : ""}</div></div>
+
+    <div class="tj"><div class="et">${texto("INE oficial · mensual")}</div>
+      ${cifra(iM[1])}
+      <div class="p">${nombreMes(iM[0]) ? texto("mes de {mes}", {mes:`<b>${nombreMes(iM[0])}</b>`}) : "—"}</div></div>
+`;
+  animarCifras(".tj .n .v[data-v]");
+}
+
+function animarCifras(sel){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(sel).forEach(el=>{
+    const v = parseFloat(el.dataset.v); if(!isFinite(v)) return;
+    const f = el.dataset.f === "n" ? fmtN : fmtS;
+    const t0 = performance.now(), dur = 620, desde = el.dataset.f === "n" ? 100 : 0;
+    const resto = el.innerHTML.includes("<small") ? el.querySelector("small").outerHTML : "";
+    const paso = t => { const k = Math.min(1,(t-t0)/dur);
+      const e = 1-Math.pow(1-k,3);
+      el.innerHTML = f(desde + (v-desde)*e) + resto;
+      if(k<1) requestAnimationFrame(paso); else el.innerHTML = f(v) + resto; };
+    requestAnimationFrame(paso);
+  });
+}
+
+const M = {i:44, d:18, ar:22, ab:30};
+
+function marcas(y0, y1, n=5){
+  const bruto=(y1-y0)/n || 1;
+  const mag=Math.pow(10, Math.floor(Math.log10(bruto))), r=bruto/mag;
+  const paso=(r<=1?1:r<=2?2:r<=2.5?2.5:r<=5?5:10)*mag;
+  const dec=Math.max(0, -Math.floor(Math.log10(paso)));
+  const v=[];
+  for(let x=Math.ceil(y0/paso)*paso; x<=y1+paso*1e-9; x+=paso) v.push(+(x.toFixed(10)));
+  return {lo:y0, hi:y1, paso, dec, v};
+}
+
+function escalas(svg, ss){
+  const W = svg.clientWidth || svg.parentNode.clientWidth, H = +svg.getAttribute("height");
+  const pts = ss.flatMap(s=>s.p); if(!pts.length) return null;
+  const xs = pts.map(p=>dia(p[0]).getTime());
+  const ys = pts.map(p=>p[1]).filter(v=>v!=null&&isFinite(v)); if(!ys.length) return null;
+  let y0=Math.min(...ys), y1=Math.max(...ys);
+  const recorrido=(y1-y0)||1;
+  if(y0>0 && y0<recorrido/3) y0=0;
+  if(y1<0 && -y1<recorrido/3) y1=0;
+  const holgura=(y1-y0)*.04||.5; y0-=holgura; y1+=holgura;
+  const t = marcas(y0, y1);
+  const x0=Math.min(...xs), x1=Math.max(...xs);
+  return {W,H, x:u=>M.i+(W-M.i-M.d)*(x1===x0?.5:(u-x0)/(x1-x0)),
+          y:v=>M.ar+(H-M.ar-M.ab)*(1-(v-t.lo)/(t.hi-t.lo)),
+          y0:t.lo, y1:t.hi, t, x0, x1};
+}
+
+function recortarComun(ss){
+  const vale = q => q && q[1]!=null && isFinite(q[1]);
+  const inicios = ss.map(se => (se.p||[]).find(vale))
+                    .filter(Boolean).map(q => q[0]);
+  if(inicios.length < 2) return ss;
+  const desde = inicios.reduce((a,b) => a > b ? a : b);
+  return ss.map(se => Object.assign({}, se,
+    {p: (se.p||[]).filter(q => q[0] >= desde)}));
+}
+
+const trazoMk = se => se.raya
+  ? `repeating-linear-gradient(90deg,${se.color} 0 5px,transparent 5px 8px)` : se.color;
+
+function dibujar(id, ss, op={}){
+  ss = recortarComun(ss);
+  const svg=$(id), e=escalas(svg,ss), gid=id.slice(1);
+  if(!e){
+    const falta = ss.every(s => !s.p || !s.p.length);
+    const hay = ss.some(s => (DATOS.propio[D.ciudad][base()]||{})[D.division]);
+    svg.innerHTML = `<text x="50%" y="50%" text-anchor="middle" font-size="12.5"
+      fill="var(--tinta3)">${falta && !hay ? texto("esta serie no está en datos.json")
+      : texto("sin datos en este rango")}</text>`;
+    return; }
+
+  let s = `<desc>${limpio(svg.dataset.desc)} ${fuenteTexto()}</desc><defs>` + ss.map((se,i)=>`
+      <linearGradient id="${gid}-a${i}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" style="stop-color:${se.color};stop-opacity:.22"/>
+        <stop offset="70%" style="stop-color:${se.color};stop-opacity:.03"/>
+        <stop offset="100%" style="stop-color:${se.color};stop-opacity:0"/>
+      </linearGradient>`).join("") + `
+    <filter id="${gid}-halo" x="-25%" y="-45%" width="150%" height="190%">
+      <feGaussianBlur stdDeviation="3.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter></defs>`;
+
+  for(const v of e.t.v){ const y=e.y(v), cero=Math.abs(v)<e.t.paso*1e-6;
+    s+=`<line x1="${M.i}" x2="${e.W-M.d}" y1="${y}" y2="${y}"
+          stroke="${cero?"var(--cero)":"var(--rejilla)"}" stroke-width="1"
+          ${cero?"":'stroke-dasharray="2 5"'}/>
+        <text x="${M.i-9}" y="${y+3.5}" text-anchor="end" font-size="9.5"
+          font-family="Geist Mono,monospace" fill="var(--eje)"
+          >${v.toFixed(e.t.dec)}</text>`; }
+
+  s+=`<line x1="${M.i}" x2="${M.i}" y1="${M.ar}" y2="${e.H-M.ab}"
+        stroke="var(--cero)" stroke-width="1"/>
+      <line x1="${M.i}" x2="${e.W-M.d}" y1="${e.H-M.ab}" y2="${e.H-M.ab}"
+        stroke="var(--cero)" stroke-width="1"/>`;
+  for(const v of e.t.v){ const y=e.y(v);
+    s+=`<line x1="${M.i-4}" x2="${M.i}" y1="${y}" y2="${y}"
+          stroke="var(--cero)" stroke-width="1"/>`; }
+
+  const n = e.W<520?3:5;
+  for(let i=0;i<=n;i++){ const t=e.x0+(e.x1-e.x0)*i/n;
+    s+=`<line x1="${e.x(t)}" x2="${e.x(t)}" y1="${e.H-M.ab}" y2="${e.H-M.ab+4}"
+          stroke="var(--cero)" stroke-width="1"/>
+        <text x="${e.x(t)}" y="${e.H-9}" text-anchor="middle" font-size="9.5"
+        font-family="Geist Mono,monospace" fill="var(--eje)"
+        >${new Date(t).toLocaleDateString(idiomaActual,{month:"short",year:"2-digit"})}</text>`; }
+
+  const piso = e.y(Math.min(Math.max(0, e.t.lo), e.t.hi));
+
+  ss.forEach((se,i)=>{
+    const p=se.p.filter(q=>q[1]!=null&&isFinite(q[1])); if(!p.length) return;
+    const X=q=>e.x(dia(q[0]).getTime()), Y=q=>e.y(q[1]);
+    const ret = (i*.1).toFixed(2)+"s";
+    if(se.tipo==="punto"){
+      s+=`<g class="suave" style="--retraso:${ret}">`+p.map(q=>
+        `<circle cx="${X(q)}" cy="${Y(q)}" r="3.8" fill="${se.color}"
+           stroke="var(--fondo2)" stroke-width="1.8"/>`).join("")+`</g>`;
+      return; }
+    const d=p.map((q,j)=>(j?"L":"M")+X(q)+" "+Y(q)).join(" ");
+    if(se.area && ss.filter(x=>x.tipo!=="punto").length===1)
+      s+=`<path class="suave" style="--retraso:${ret}"
+        d="${d} L${X(p[p.length-1])} ${piso} L${X(p[0])} ${piso} Z"
+        fill="url(#${gid}-a${i})"/>`;
+    s+=`<path class="trazo" data-i="${i}" d="${d}"
+         fill="none" stroke="${se.color}" stroke-width="${se.principal?2.6:2.1}"
+         stroke-linejoin="round" stroke-linecap="round"
+         ${se.raya?'stroke-dasharray="6 4" data-raya="1"':""}
+         ${se.principal?`filter="url(#${gid}-halo)"`:""}/>`;
+    if(op.marcas && p.length<=60)
+      s+=`<g class="suave" style="--retraso:${ret}">`+p.map(q=>
+        `<circle cx="${X(q)}" cy="${Y(q)}" r="2.8" fill="var(--fondo2)"
+           stroke="${se.color}" stroke-width="1.8"/>`).join("")+`</g>`;
+    const q=p[p.length-1];
+    s+=`<g class="suave" style="--retraso:${(i*.1+.5).toFixed(2)}s">
+      <circle cx="${X(q)}" cy="${Y(q)}" r="4.4" fill="${se.color}"
+        stroke="var(--fondo2)" stroke-width="2"/>
+      <circle cx="${X(q)}" cy="${Y(q)}" r="4.4" fill="none" stroke="${se.color}">
+        <animate attributeName="r" values="4.4;13" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".5;0" dur="2.2s" repeatCount="indefinite"/>
+      </circle>`;
+    if(se.principal)
+      s+=`<text x="${X(q)-9}" y="${Y(q)-11}" text-anchor="end" font-size="11.5"
+            font-weight="600" font-family="Geist Mono,monospace"
+            fill="${se.color}">${fmt(q[1])}</text>`;
+    s+=`</g>`;
+  });
+
+  s+=`<g class="cruz" style="opacity:0;pointer-events:none"></g>`;
+  svg.innerHTML=s; animarTrazos(svg); hover(svg,e,ss);
+}
+
+function animarTrazos(svg){
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  svg.querySelectorAll("path.trazo").forEach(p=>{
+    if(quieto) return;
+    if(p.dataset.raya){
+      p.animate([{opacity:0},{opacity:1}], {duration:620, delay:(+p.dataset.i||0)*110,
+        fill:"backwards", easing:"ease-out"});
+      return; }
+    const L = p.getTotalLength(); if(!L) return;
+    p.animate([{strokeDasharray:L+"px", strokeDashoffset:L+"px"},
+               {strokeDasharray:L+"px", strokeDashoffset:"0px"}],
+      {duration:760, delay:(+p.dataset.i||0)*110, fill:"backwards",
+       easing:"cubic-bezier(.32,0,.18,1)"});
+  });
+}
+
+function hover(svg,e,ss){
+  const tip=$("#tip"), cruz=svg.querySelector(".cruz");
+  const mover = ev => {
+    const caja=svg.getBoundingClientRect();
+    const cx=ev.touches?ev.touches[0].clientX:ev.clientX;
+    const cy=ev.touches?ev.touches[0].clientY:ev.clientY;
+    const t=e.x0+(e.x1-e.x0)*((cx-caja.left)-M.i)/(e.W-M.i-M.d);
+    let filas="", fecha=null, marcas="", xc=null;
+    for(const se of ss){
+      const p=se.p.filter(q=>q[1]!=null&&isFinite(q[1])); if(!p.length) continue;
+      let mj=p[0], dm=Infinity;
+      for(const q of p){ const dd=Math.abs(dia(q[0]).getTime()-t); if(dd<dm){dm=dd;mj=q;} }
+      if(!fecha||se.principal){ fecha=mj[0]; xc=e.x(dia(mj[0]).getTime()); }
+      marcas+=`<circle cx="${e.x(dia(mj[0]).getTime())}" cy="${e.y(mj[1])}" r="4.6"
+        fill="${se.color}" stroke="var(--fondo2)" stroke-width="2"/>`;
+      filas+=`<div class="l"><span class="mk${se.tipo==="punto"?" pt":""}"
+        style="background:${trazoMk(se)}"></span>${se.nombre} <b>${fmt(mj[1])}</b></div>`;
+    }
+    if(xc!=null)
+      cruz.innerHTML=`<line x1="${xc}" x2="${xc}" y1="${M.ar}" y2="${e.H-M.ab}"
+        stroke="var(--acento2)" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>`+marcas;
+    cruz.style.opacity=1;
+    tip.innerHTML=`<b>${fecha?dia(fecha).toLocaleDateString(idiomaActual,
+      {day:"numeric",month:"short",year:"numeric"}):""}</b>${filas}`;
+    tip.style.opacity=1;
+    tip.style.left=Math.min(cx+16, innerWidth-tip.offsetWidth-10)+"px";
+    tip.style.top=Math.max(10, cy-tip.offsetHeight-14)+"px";
+  };
+  svg.onmousemove=mover; svg.ontouchmove=mover;
+  svg.onmouseleave=svg.ontouchend=()=>{ tip.style.opacity=0; cruz.style.opacity=0; };
+}
+
+function leyenda(id, items){
+  $(id).innerHTML = items.map(i=>`<span class="it"><span class="mk${i.tipo==="punto"?" pt":""}"
+    style="background:${trazoMk(i)}"></span>${i.nombre}</span>`).join("");
+}
+const nombreM = m => D.metodo==="todos" ? metodoNom(m) : "IPCAF · "+metodoNom(m);
+const nuestras = (k,extra={}) => visibles().map((m,i)=>Object.assign(
+  {nombre:nombreM(m), color:COLOR[m], p:enR(propioDe(m,k)), principal:i===0}, extra));
+const lineaINE = k => ({nombre:etqINE(), color:"var(--ine)", raya:true, p:enR(ine(k))});
+
+function g5(){
+  const m = base();
+  const s=[{nombre:texto("Acumulado del mes"), color:COLOR[m], p:enR(propioDe(m,"mtd")),
+            area:true, principal:true}, lineaINE("men")];
+  leyenda("#l5",s); dibujar("#g5",s,{marcas:true}); }
+function g1(){ const s=nuestras("d12",{area:true}).concat([lineaINE("a12")]);
+  leyenda("#l1",s); dibujar("#g1",s,{marcas:true}); }
+function g2(){ const s=nuestras("men").concat([lineaINE("men")]);
+  leyenda("#l2",s); dibujar("#g2",s,{marcas:true}); }
+function g3(){ const s=nuestras("a12").concat([lineaINE("a12")]);
+  const n = DATOS.en_total.length;
+  const nacional = D.ambito==="nacional";
+  const donde = nacional ? texto("Bolivia entera (9 ciudades)") : ciudadNom(D.ciudad);
+  const gen2 = fmt(ult(enR(zip(DATOS.fechas_m, (fuenteINE().GENERAL||{}).a12)))[1]);
+  $("#g3").dataset.desc = texto("g3Inicio")
+    + (D.division !== "TOTAL" ? texto("g3Division", {donde})
+      : D.refine === "general" ? texto("g3General", {donde})
+      : texto("g3Mismas", {donde, n, ambito:texto(nacional ? "nacional" : "de esta ciudad"), valor:gen2}));
+  leyenda("#l3",s); dibujar("#g3",s,{marcas:true}); }
+
+
+function tablaDiv(){
+  const ultimo = (fechas, serie) => ult(enR(zip(fechas, serie || [])));
+
+  const cerrado = DATOS.ultimo_cerrado;
+  const mesComun = (mio, suyo) => {
+    for(let n = DATOS.fechas_m.length - 1; n >= 0; n--){
+      const f = DATOS.fechas_m[n];
+      if(cerrado && f > cerrado) continue;
+      if(f < D.desde || f > D.hasta) continue;
+      const v = mio && mio[n], i = suyo && suyo[n];
+      if(v != null && isFinite(v) && i != null && isFinite(i)) return {f, v, i};
+    }
+    return null;
+  };
+
+  const filas = Object.entries(DATOS.divisiones).map(([k,nombre])=>{
+    const p = (DATOS.propio[D.ciudad][base()]||{})[k]; if(!p) return null;
+    const ine = DATOS.ine[D.ciudad][k] || {};
+    const [fa, a] = ultimo(DATOS.fechas_d, p.d12);
+    const [, ia]  = ultimo(DATOS.fechas_m, ine.a12);
+    const mes = mesComun(p.men, ine.men);
+    return {k, nombre:divisionNom(k, nombre), a, ia, fa,
+            m: mes ? mes.v : null, im: mes ? mes.i : null, fm: mes ? mes.f : null};
+  }).filter(x=>x&&x.a!=null).sort((x,y)=>y.a-x.a);
+
+  if(!filas.length){ $("#sd").textContent = "";
+    $("#td").innerHTML = `<tbody><tr><td class="vacio">${texto("No hay divisiones acá.")}</td></tr></tbody>`;
+    return; }
+
+  const f12 = filas.find(f=>f.fa), fme = filas.find(f=>f.m!=null && f.fm);
+  const enDia = f => dia(f).toLocaleDateString(idiomaActual,
+    {day:"numeric", month:"long", year:"numeric"});
+  const enMes = f => dia(f).toLocaleDateString(idiomaActual, {month:"long", year:"numeric"});
+  $("#sd").textContent = texto("Variación a 12 meses")
+    + (f12 ? texto(" al {fecha}", {fecha:enDia(f12.fa)}) : "") + texto(", contra el INE del último mes. ")
+    + (fme ? texto("La mensual es de {mes}, el último mes cerrado, para el IPCAF y para el INE. ", {mes:enMes(fme.fm)}) : "")
+    + texto("La brecha es la resta de las dos columnas de su izquierda.");
+
+  const max = Math.max(...filas.map(f=>Math.abs(f.a)), .01);
+  const celdas = (v, i, corta) => {
+    const flojo = corta ? " flojo" : "";
+    const signo = v==null || !isFinite(v) ? "" : (v>=0 ? " sube" : " baja");
+    return `<td class="num${flojo}${signo}${corta?" corta":""}">${fmt(v)}</td>
+      <td class="num${flojo}">${fmt(i)}</td>
+      <td class="num${flojo}">${v!=null&&i!=null?fmt(v-i):"—"}</td>`;
+  };
+  $("#td").innerHTML = `<thead>
+      <tr><th rowspan="2">${texto("División")}</th><th rowspan="2"></th>
+          <th colspan="3" class="num grupo">${texto("12 meses")}</th>
+          <th colspan="3" class="num grupo corta">${texto("mensual")}</th></tr>
+      <tr><th class="num">IPCAF</th><th class="num">INE</th><th class="num">${texto("brecha")}</th>
+          <th class="num corta">IPCAF</th><th class="num">INE</th>
+          <th class="num">${texto("brecha")}</th></tr></thead><tbody>${
+    filas.map((f,i)=>`<tr><td>${f.nombre}</td>
+      <td style="width:16%"><span class="bar${f.a<0?" n":""}"
+        style="width:${Math.abs(f.a)/max*100}%;animation-delay:${(i*.06).toFixed(2)}s"></span></td>
+      ${celdas(f.a, f.ia, false)}
+      ${celdas(f.m, f.im, true)}</tr>`).join("")}</tbody>`;
+}
+
+const periodosProd = () => [
+  {k:"v1", et:texto("en el día"),    th:texto("día")},
+  {k:"vm", et:texto("en el mes"),    th:texto("mes")},
+  {k:"va", et:texto("en 12 meses"),  th:texto("producto12Meses")},
+].filter(o => (DATOS.productos[D.ciudad]||[]).some(x => x[o.k] != null && isFinite(x[o.k])));
+
+function tablaProd(){
+  const ops = periodosProd();
+  if(!ops.some(o => o.k === D.perProd)) D.perProd = (ops[0]||{k:"vm"}).k;
+  const per = ops.find(o => o.k === D.perProd) || {k:"vm", et:"", th:""};
+
+  let p = (DATOS.productos[D.ciudad] || []).filter(x => x[per.k] != null && isFinite(x[per.k]));
+  if(D.division!=="TOTAL") p = p.filter(x=>String(x.d)===D.division);
+  p = p.slice().sort((a,b) => b[per.k] - a[per.k]);
+
+  $("#sp").textContent = texto("Cambio del índice de cada producto {periodo}", {periodo:per.et})
+    + (D.division==="TOTAL" ? "." : texto(", dentro de {division}.", {division:divisionNom(D.division, DATOS.divisiones[D.division])}));
+  if(!p.length){ $("#tp").innerHTML =
+    `<tbody><tr><td class="vacio">${texto("Ningún producto se movió acá.")}</td></tr></tbody>`; return; }
+  const hayDia = p.some(x => x.v1 != null && isFinite(x.v1));
+  const tercera = (hayDia && per.k !== "v1")
+    ? {th:texto("día"), cel: x => `<td class="num ${x.v1>=0?"sube":"baja"}">${fmt(x.v1)}</td>`}
+    : {th:texto("índice"), cel: x => `<td class="num" style="color:var(--tinta3)">${fmtN(x.n)}</td>`};
+
+  const fila = x=>`<tr><td>${x.p}</td>
+    <td class="num ${x[per.k]>=0?"sube":"baja"}">${fmt(x[per.k])}</td>
+    ${tercera.cel(x)}</tr>`;
+  $("#tp").innerHTML = `<thead><tr><th>${texto("Producto")}</th>
+      <th class="num">${per.th}</th><th class="num">${tercera.th}</th></tr></thead>
+    <tbody>${p.slice(0,8).map(fila).join("")}
+      <tr><td colspan="3" class="corte">${texto("Los que más bajaron")}</td></tr>
+      ${p.slice(-8).reverse().map(fila).join("")}</tbody>`;
+}
+
+const PINTOR = {g1, g5, g2, g3};
+function revelar(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if(!("IntersectionObserver" in window)) return;
+  const vistas = new WeakSet();
+  const obs = new IntersectionObserver((filas,o)=>{
+    for(const f of filas){
+      if(!f.isIntersecting) continue;
+      f.target.classList.add("visible");
+      o.unobserve(f.target);
+      const svg = f.target.querySelector("svg[id]");
+      const fn = svg && PINTOR[svg.id];
+      if(fn && DATOS && !vistas.has(f.target)){
+        vistas.add(f.target);
+        setTimeout(()=>{ try{ fn(); }catch(e){} }, 90);
+      }
+    }
+  }, {rootMargin:"0px 0px -12% 0px", threshold:.12});
+
+  document.querySelectorAll("section.bloque").forEach(s=>{
+    s.classList.add("revelar"); obs.observe(s); });
+}
+
+
+let INE9 = null;
+const MAPA = {med:"a12", mes:null, div:"0"};
+const DV = {med:"a12", mes:null, amb:"bolivia"};
+const MEDIDAS = [["men","Mensual"], ["acu","Acumulada"], ["a12","12 meses"]];
+const medidas = () => MEDIDAS.map(([k, etiqueta]) => [k, texto(etiqueta)]);
+const MEDIDA_TXT = {men:"variación mensual", acu:"variación acumulada en el año", a12:"variación a 12 meses"};
+const DEPTO = {chuquisaca:"Chuquisaca", la_paz:"La Paz", cochabamba:"Cochabamba", oruro:"Oruro",
+  potosi:"Potosí", tarija:"Tarija", santa_cruz:"Santa Cruz", beni:"Beni", pando:"Pando"};
+const CAPITAL = {chuquisaca:"Sucre", la_paz:"Conurbación La Paz", cochabamba:"Región Metropolitana Kanata",
+  oruro:"Oruro", potosi:"Potosí", tarija:"Tarija", santa_cruz:"Conurbación Santa Cruz",
+  beni:"Trinidad", pando:"Cobija"};
+const mesLargo = m => new Date(m+"-15T00:00:00").toLocaleDateString(idiomaActual,{month:"long",year:"numeric"});
+const divTxt = k => k==="0" ? texto("Índice general") : divisionNom(k, INE9.divisiones[k]);
+const serie9 = (amb, div, med) => (((INE9.series[amb]||{})[div]||{})[med]) || [];
+const capitalNom = a => idiomaActual === "en" ? CAPITAL_EN[a] : CAPITAL[a];
+const dondeTxt = a => a==="bolivia" ? "Bolivia" : `${DEPTO[a]}${capitalNom(a)!==DEPTO[a] ? " · "+capitalNom(a) : ""}`;
+
+const pINE9 = traer("ine_departamentos.json");
+pINE9.then(x => { INE9 = x; MAPA.mes = DV.mes = x.fechas.length - 1; armarDivisionesINE(); })
+  .catch(() => { mensaje("#dv-nota", "no pude cargar el dato del INE"); });
+Promise.all([pINE9, traer("departamentos.geojson")])
+  .then(([, geo]) => { MAPA.geo = proyectar(geo); armarMapa(); })
+  .catch(() => { mensaje("#mapa-nota", "no pude cargar el mapa del INE por departamento"); });
+
+function rotulo(pts, k){
+  const P = pts.map(([x,y]) => [x/k, y]);
+  let x0=Infinity, x1=-Infinity, y0=Infinity, y1=-Infinity;
+  P.forEach(([x,y]) => { x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); });
+  const dentro = (x,y) => { let d=false;
+    for(let i=0, j=P.length-1; i<P.length; j=i++){ const [xi,yi]=P[i], [xj,yj]=P[j];
+      if((yi>y)!==(yj>y) && x < (xj-xi)*(y-yi)/(yj-yi)+xi) d=!d; }
+    return d; };
+  const libre = (x,y) => { let m=Infinity;
+    for(let i=0, j=P.length-1; i<P.length; j=i++){ const [ax,ay]=P[j], [bx,by]=P[i];
+      const dx=bx-ax, dy=by-ay, L=dx*dx+dy*dy;
+      const t = L ? Math.max(0, Math.min(1, ((x-ax)*dx+(y-ay)*dy)/L)) : 0;
+      m = Math.min(m, Math.hypot(x-ax-t*dx, y-ay-t*dy)); }
+    return m; };
+  let mejor=[(x0+x1)/2, (y0+y1)/2], dm=-1;
+  const buscar = (cx, cy, w, h, n) => {
+    for(let i=0;i<=n;i++) for(let j=0;j<=n;j++){
+      const x=cx-w/2+w*i/n, y=cy-h/2+h*j/n;
+      if(!dentro(x,y)) continue;
+      const d=libre(x,y); if(d>dm){ dm=d; mejor=[x,y]; } } };
+  buscar((x0+x1)/2, (y0+y1)/2, x1-x0, y1-y0, 40);
+  buscar(mejor[0], mejor[1], (x1-x0)/20, (y1-y0)/20, 12);
+  return [mejor[0]*k, mejor[1]];
+}
+
+function proyectar(geo){
+  const cl = Math.cos(16.5*Math.PI/180);
+  const P = ([lo,la]) => [lo*cl*100, -la*100];
+  let x0=Infinity, x1=-Infinity, y0=Infinity, y1=-Infinity;
+  const deptos = geo.features.map(f=>{
+    let d = "", mayor = 0, borde = null;
+    f.geometry.coordinates.forEach(poli => poli.forEach((anillo, k) => {
+      const pts = anillo.map(P);
+      pts.forEach(([x,y]) => { x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); });
+      d += "M" + pts.map(q => q[0].toFixed(1)+","+q[1].toFixed(1)).join("L") + "Z";
+      if(k) return;
+      let a=0;
+      for(let i=0;i<pts.length-1;i++) a += pts[i][0]*pts[i+1][1] - pts[i+1][0]*pts[i][1];
+      if(Math.abs(a/2) > mayor){ mayor = Math.abs(a/2); borde = pts; }
+    }));
+    const [cx, cy] = rotulo(borde, 2.4);
+    return {id:f.properties.id, d, c:[cx, cy + 6]};
+  });
+  return {deptos, caja:[x0-8, y0-8, x1-x0+16, y1-y0+16]};
+}
+
+function armarMapa(){
+  armarSeg("#mapa-med", () => medidas(), () => MAPA.med, k => { MAPA.med = k; pintarMapa(); });
+  armarSel("#mapa-mes",
+    () => INE9.fechas.map((f,i) => [i, mesLargo(f), ICONOS.mes]).reverse(),
+    () => MAPA.mes, k => { MAPA.mes = +k; SELS.forEach(s=>s.sinc()); pintarMapa(); }).sinc();
+  armarSel("#mapa-div",
+    () => Object.keys(INE9.divisiones).map(k => [k, divTxt(k)]),
+    () => MAPA.div, k => { MAPA.div = k; SELS.forEach(s=>s.sinc()); pintarMapa(); }).sinc();
+
+  const {deptos, caja} = MAPA.geo;
+  $("#mapa").innerHTML = `<svg viewBox="${caja.map(v=>v.toFixed(1)).join(" ")}" role="img"
+      aria-label="${texto("Mapa de Bolivia por departamento")}" data-i18n-aria="Mapa de Bolivia por departamento">
+    ${deptos.map(dp => `<path class="depto" data-id="${dp.id}" d="${dp.d}"></path>`).join("")}
+    <path class="contorno" d=""></path>
+    ${deptos.map(dp => `<g data-et="${dp.id}">
+      <text class="nom" x="${dp.c[0].toFixed(1)}" y="${(dp.c[1]-13).toFixed(1)}" font-size="21"></text>
+      <text class="val" x="${dp.c[0].toFixed(1)}" y="${(dp.c[1]+18).toFixed(1)}" font-size="29" font-weight="600"></text>
+    </g>`).join("")}</svg>`;
+
+  const tip = $("#tip");
+  const contorno = $("#mapa .contorno");
+  const marcar = id => {
+    document.querySelectorAll("[data-id]").forEach(el => el.classList.toggle("activo", el.dataset.id === id));
+    const p = id && $(`#mapa .depto[data-id="${id}"]`);
+    if(p) contorno.setAttribute("d", p.getAttribute("d"));
+    contorno.classList.toggle("on", !!p);
+  };
+  $("#mapa svg").addEventListener("pointermove", e => {
+    const p = e.target.closest(".depto");
+    if(!p){ tip.style.opacity = 0; marcar(null); return; }
+    const id = p.dataset.id;
+    marcar(id);
+    tip.innerHTML = `<b>${dondeTxt(id)}</b><div style="color:var(--tinta3);margin-top:2px">${
+      divTxt(MAPA.div)} · ${mesLargo(INE9.fechas[MAPA.mes])}</div>` +
+      medidas().map(([k,t]) => `<div class="l">${t} <b>${fmt(serie9(id, MAPA.div, k)[MAPA.mes])}</b></div>`).join("");
+    tip.style.opacity = 1;
+    tip.style.left = Math.min(e.clientX+16, innerWidth-tip.offsetWidth-10)+"px";
+    tip.style.top = Math.max(10, e.clientY-tip.offsetHeight-14)+"px";
+  });
+  $("#mapa svg").addEventListener("pointerleave", () => { tip.style.opacity = 0; marcar(null); });
+  $("#ranking").addEventListener("pointerover", e => { const li = e.target.closest("li[data-id]"); marcar(li ? li.dataset.id : null); });
+  $("#ranking").addEventListener("pointerleave", () => marcar(null));
+  pintarMapa();
+}
+
+const RAMPA = [[14,40,72], [33,146,196], [178,226,250]];
+function azul(t){
+  const u = Math.max(0, Math.min(1, t)) * 2, k = Math.min(1, Math.floor(u)), f = u - k;
+  const a = RAMPA[k], b = RAMPA[k+1];
+  return `rgb(${a.map((v,i) => Math.round(v + (b[i]-v)*f)).join(",")})`;
+}
+
+function pintarMapa(){
+  $("#mapa svg").setAttribute("aria-label", texto("Mapa de Bolivia por departamento"));
+  const i = MAPA.mes, f = INE9.fechas[i];
+  const valor = a => serie9(a, MAPA.div, MAPA.med)[i];
+  const filas = Object.keys(DEPTO).map(id => ({id, v:valor(id)}))
+    .filter(x => x.v!=null && isFinite(x.v)).sort((a,b) => b.v - a.v);
+  const vs = filas.map(x => x.v), lo = Math.min(...vs), hi = Math.max(...vs);
+  const t = v => hi>lo ? (v-lo)/(hi-lo) : .5;
+
+  document.querySelectorAll("#mapa .depto").forEach(p => {
+    const v = valor(p.dataset.id);
+    p.style.fill = v==null || !isFinite(v) ? "rgba(255,255,255,.04)" : azul(t(v));
+  });
+  document.querySelectorAll("#mapa [data-et]").forEach(g => {
+    const id = g.dataset.et, v = valor(id), claro = v!=null && isFinite(v) && t(v) > .62;
+    const [nom, val] = g.querySelectorAll("text");
+    nom.textContent = DEPTO[id]; val.textContent = fmt(v);
+    nom.style.fill = claro ? "rgba(2,16,32,.7)" : "rgba(255,255,255,.72)";
+    val.style.fill = claro ? "#02101f" : "#fff";
+  });
+  $("#escala [data-lo]").textContent = fmt(lo);
+  $("#escala [data-hi]").textContent = fmt(hi);
+
+  const max = Math.max(...vs.map(Math.abs), .01);
+  const desde = INE9.fechas[serie9("bolivia", "0", MAPA.med).findIndex(v => v!=null)];
+  $("#ranking").innerHTML = !filas.length
+    ? `<li style="display:block;text-align:center;color:var(--tinta3);padding:24px 8px">${texto("El INE publica la {medida} desde {fecha}.", {
+        medida:texto(MEDIDA_TXT[MAPA.med]), fecha:desde ? mesLargo(desde) : texto("más adelante")})}</li>`
+    : filas.map((x,k) => `<li data-id="${x.id}">
+      <span class="n">${k+1}</span>
+      <span class="q"><b>${DEPTO[x.id]}</b>${(INE9.pesos_ciudad || {})[x.id] ? `<span title="${texto("peso de la ciudad en el IPC nacional")}">${INE9.pesos_ciudad[x.id].toFixed(2)}%</span>` : ""}</span>
+      <span class="v">${fmt(x.v)}</span>
+      <span class="barra"><i class="${x.v<0?"neg":""}" style="width:${(Math.abs(x.v)/max*100).toFixed(1)}%"></i></span>
+    </li>`).join("");
+
+  const nac = $("#nacional"), vb = valor("bolivia");
+  nac.querySelector(".et").textContent = `Bolivia · ${medidas().find(m => m[0]===MAPA.med)[1]}`;
+  nac.querySelector(".v").innerHTML = vb==null ? "—" : `${fmtS(vb)}<small>%</small>`;
+  nac.querySelector(".p").textContent = `${divTxt(MAPA.div)} · ${mesLargo(f)}`;
+
+  $("#mapa-nota").textContent = texto("Fuente: Instituto Nacional de Estadística (INE).");
+}
+
+const DIV_CORTA = {"1":"Alimentos", "2":"Bebidas alc.", "3":"Ropa y calzado", "4":"Vivienda",
+  "5":"Muebles y hogar", "6":"Salud", "7":"Transporte", "8":"Comunicaciones", "9":"Recreación",
+  "10":"Educación", "11":"Restaurantes", "12":"Diversos"};
+const CIUDAD_CORTA = {chuquisaca:"Sucre", la_paz:"La Paz", cochabamba:"Cochabamba", oruro:"Oruro",
+  potosi:"Potosí", tarija:"Tarija", santa_cruz:"Santa Cruz", beni:"Trinidad", pando:"Cobija"};
+
+function armarDivisionesINE(){
+  armarSeg("#mk-med", () => medidas(), () => DV.med, k => { DV.med = k; pintarDivisionesINE(); });
+  armarSel("#dv-ciudad",
+    () => [["bolivia", "Bolivia"]].concat(Object.keys(DEPTO).map(k => [k, CIUDAD_CORTA[k], ICONOS.ciudad])),
+    () => DV.amb, k => { DV.amb = k; SELS.forEach(s=>s.sinc()); pintarDivisionesINE(); }).sinc();
+  armarSel("#dv-mes",
+    () => INE9.fechas.map((f,i) => [i, mesLargo(f), ICONOS.mes]).reverse(),
+    () => DV.mes, k => { DV.mes = +k; SELS.forEach(s=>s.sinc()); pintarDivisionesINE(); }).sinc();
+  pintarDivisionesINE();
+}
+
+function squarify(items, x, y, w, h){
+  const out = [], rest = items.slice();
+  let row = [];
+  const peor = (fila, lado) => {
+    const suma = fila.reduce((a, r) => a + r.area, 0);
+    const mx = Math.max(...fila.map(r => r.area)), mn = Math.min(...fila.map(r => r.area));
+    return Math.max(lado * lado * mx / (suma * suma), (suma * suma) / (lado * lado * mn));
+  };
+  const colocar = fila => {
+    const suma = fila.reduce((a, r) => a + r.area, 0);
+    if(w >= h){
+      const cw = suma / h; let yy = y;
+      fila.forEach(r => { const rh = r.area / cw; out.push(Object.assign({}, r, {x, y:yy, w:cw, h:rh})); yy += rh; });
+      x += cw; w -= cw;
+    } else {
+      const rh = suma / w; let xx = x;
+      fila.forEach(r => { const rw = r.area / rh; out.push(Object.assign({}, r, {x:xx, y, w:rw, h:rh})); xx += rw; });
+      y += rh; h -= rh;
+    }
+  };
+  while(rest.length){
+    const lado = Math.min(w, h), c = rest[0];
+    if(!row.length || peor(row.concat([c]), lado) <= peor(row, lado)){ row.push(c); rest.shift(); }
+    else { colocar(row); row = []; }
+  }
+  if(row.length) colocar(row);
+  return out;
+}
+
+function pintarDivisionesINE(){
+  const svg = $("#mekko"), i = DV.mes, med = DV.med, a = DV.amb;
+  const W = svg.clientWidth || svg.parentNode.clientWidth;
+  const nombre = a === "bolivia" ? "Bolivia" : CIUDAD_CORTA[a];
+  const g = serie9(a, "0", med)[i], gen = $("#dv-gen");
+  gen.querySelector(".et").textContent = `${nombre} · ${medidas().find(z => z[0] === med)[1]}`;
+  gen.querySelector(".v").innerHTML = g == null ? "—" : `${fmtS(g)}<small>%</small>`;
+  gen.querySelector(".p").textContent = `${texto("Índice general")} · ${mesLargo(INE9.fechas[i])}`;
+  const pesos = (INE9.pesos || {})[a] || {};
+  const filas = Object.keys(INE9.divisiones).filter(k => k !== "0")
+    .map(k => ({k, v: serie9(a, k, med)[i], w: pesos[k]}))
+    .filter(x => x.v != null && isFinite(x.v)).sort((x, y) => Math.abs(y.v) - Math.abs(x.v));
+  if(!filas.length){
+    const desde = INE9.fechas[serie9(a, "0", med).findIndex(v => v != null)];
+    svg.setAttribute("height", 160);
+    svg.innerHTML = `<text x="50%" y="45%" text-anchor="middle" font-size="12.5" fill="var(--tinta3)">${
+      desde ? texto("El INE publica la {medida} desde {fecha}.", {medida:texto(MEDIDA_TXT[med]), fecha:mesLargo(desde)}) : texto("Sin dato para este mes.")}</text>`;
+    return; }
+  const H = W < 520 ? 560 : 460;
+  svg.setAttribute("height", H);
+  const total = filas.reduce((z, x) => z + Math.abs(x.v), 0) || 1;
+  const piso = total * .025;
+  const suma = filas.reduce((z, x) => z + Math.max(Math.abs(x.v), piso), 0);
+  const items = filas.map(x => Object.assign({}, x, {area: Math.max(Math.abs(x.v), piso) / suma * W * H}));
+  const orden = filas.slice().sort((x, y) => y.v - x.v).map(x => x.k);
+  const tonos = Object.fromEntries(orden.map((k, n) => [k, orden.length > 1 ? 1 - n / (orden.length - 1) : .5]));
+  let s = "";
+  squarify(items, 0, 0, W, H).forEach((x, n) => {
+    const t = tonos[x.k], claro = t > .45, tinta = claro ? "#02101f" : "#fff";
+    const tinta2 = claro ? "rgba(2,16,32,.62)" : "rgba(255,255,255,.6)";
+    const cx = x.x + x.w / 2, cy = x.y + x.h / 2, lado = Math.min(x.w, x.h);
+    const fv = Math.max(12, Math.min(30, lado / 3.6, x.w / 5.2));
+    s += `<rect class="b" data-k="${x.k}" x="${(x.x + 1.5).toFixed(1)}" y="${(x.y + 1.5).toFixed(1)}"
+      width="${Math.max(.5, x.w - 3).toFixed(1)}" height="${Math.max(.5, x.h - 3).toFixed(1)}"
+      fill="${azul(.22 + .78 * t)}" style="animation-delay:${(n * .03).toFixed(2)}s"/>`;
+    if(x.w >= 84 && x.h >= 66){
+      s += `<text class="t-nom" x="${cx.toFixed(1)}" y="${(cy - fv * .75).toFixed(1)}" text-anchor="middle"
+          font-size="${Math.min(13, Math.max(10.5, fv * .48)).toFixed(1)}" fill="${tinta2}">${idiomaActual === "en" ? DIV_CORTA_EN[x.k] : DIV_CORTA[x.k]}</text>
+        <text class="t-num" x="${cx.toFixed(1)}" y="${(cy + fv * .32).toFixed(1)}" text-anchor="middle"
+          font-size="${fv.toFixed(1)}" fill="${tinta}">${fmt(x.v)}</text>`;
+    } else if(x.w >= 46 && x.h >= 24){
+      s += `<text class="t-num" x="${cx.toFixed(1)}" y="${(cy + (x.h >= 40 ? -2 : 4)).toFixed(1)}" text-anchor="middle"
+          font-size="${Math.min(12, fv).toFixed(1)}" fill="${tinta}">${fmt(x.v)}</text>`;
+    }
+    if(pesos[x.k] != null && x.w >= 40 && x.h >= 40)
+      s += `<text class="t-pp" x="${(x.x + x.w - 9).toFixed(1)}" y="${(x.y + x.h - 9).toFixed(1)}" text-anchor="end"
+        font-size="${x.w >= 84 ? 10.5 : 9.5}" fill="${tinta2}">${pesos[x.k].toFixed(2)}%</text>`;
+  });
+  svg.innerHTML = s;
+
+  const tip = $("#tip");
+  svg.onpointermove = e => {
+    const r = e.target.closest("rect.b");
+    if(!r){ tip.style.opacity = 0; return; }
+    const x = filas.find(z => z.k === r.dataset.k);
+    tip.innerHTML = `<b>${divisionNom(x.k, INE9.divisiones[x.k])}</b>
+      <div style="color:var(--tinta3);margin-top:2px">${nombre} · ${mesLargo(INE9.fechas[i])}</div>
+      <div class="l">${texto("Variación")} <b>${fmt(x.v)}</b></div>
+      ${pesos[x.k] != null ? `<div class="l">${texto("Peso en la canasta")} <b>${pesos[x.k].toFixed(2)}%</b></div>` : ""}`;
+    tip.style.opacity = 1;
+    tip.style.left = Math.min(e.clientX + 16, innerWidth - tip.offsetWidth - 10) + "px";
+    tip.style.top = Math.max(10, e.clientY - tip.offsetHeight - 14) + "px";
+  };
+  svg.onpointerleave = () => { tip.style.opacity = 0; };
+
+  $("#dv-nota").textContent = texto("Fuente: Instituto Nacional de Estadística (INE).");
+}
+
+let tmrMk;
+addEventListener("resize", () => { clearTimeout(tmrMk);
+  tmrMk = setTimeout(() => { if(INE9) pintarDivisionesINE(); }, 150); });
+
+
+const TABLA = Array.from({length:512}, () => Math.random());
+const suave = t => t * t * (3 - 2 * t);
+function ruido(p){
+  const i = Math.floor(p), f = p - i;
+  const a = TABLA[((i % 512) + 512) % 512],
+        b = TABLA[(((i + 1) % 512) + 512) % 512];
+  return a + (b - a) * suave(f);
+}
+const fractal = p => ruido(p) * .55 + ruido(p * 2.3) * .28 + ruido(p * 5.1) * .17;
+
+function portada(){
+  const zona = $("#portada"),
+        lFondo = $("#portada-onda"), lPicos = $("#portada-picos");
+  if(!zona || !lFondo || !lPicos || !lFondo.getContext) return;
+  const cf = lFondo.getContext("2d"), cp = lPicos.getContext("2d");
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let an = 0, al = 0;
+  function medir(){
+    const r = zona.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    an = r.width; al = r.height;
+    for(const [l, c] of [[lFondo, cf], [lPicos, cp]]){
+      l.width  = Math.max(1, Math.round(an * dpr));
+      l.height = Math.max(1, Math.round(al * dpr));
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+
+  let cinta = null, cintaAn = 0;
+  const ALTO_CINTA = 44, ESTIRA = 1.6, FRANJA_CINTA = ALTO_CINTA * ESTIRA;
+  function armarCinta(){
+    const paso = 13;
+    cintaAn = Math.max(paso * 2, Math.ceil(an / paso + 2) * paso);
+    cinta = document.createElement("canvas");
+    cinta.width = cintaAn; cinta.height = ALTO_CINTA;
+    const c = cinta.getContext("2d");
+    c.font = '11px "Geist Mono", ui-monospace, monospace';
+    c.fillStyle = "#9ccbe6";
+    for(let f = 0; f < 3; f++)
+      for(let x = 0; x < cintaAn; x += paso)
+        c.fillText(Math.random() < .5 ? "0" : "1", x, 12 + f * 14);
+  }
+
+  const raton = {x: -9999, y: 0, dentro: false, fuerza: 0};
+  const chispas = [];
+
+  const ejeEn = () => al * .5;
+
+  function fondo(t){
+    if(!an || !al) return;
+    cf.clearRect(0, 0, an, al);
+
+    const cielo = cf.createLinearGradient(0, 0, 0, al);
+    cielo.addColorStop(0,  "#03101e");
+    cielo.addColorStop(.5, "#0a2c4a");
+    cielo.addColorStop(1,  "#03101e");
+    cf.fillStyle = cielo; cf.fillRect(0, 0, an, al);
+
+    cf.strokeStyle = "rgba(120,190,230,.055)"; cf.lineWidth = 1;
+    cf.beginPath();
+    for(let x = 0; x <= an; x += 64){ cf.moveTo(x + .5, 0); cf.lineTo(x + .5, al); }
+    for(let y = 0; y <= al; y += 64){ cf.moveTo(0, y + .5); cf.lineTo(an, y + .5); }
+    cf.stroke();
+
+    if(cinta){
+      cf.globalAlpha = .3;
+      const c1 = -((t * 9) % cintaAn), c2 = ((t * 6) % cintaAn) - cintaAn;
+      cf.drawImage(cinta, c1, 3, cintaAn, FRANJA_CINTA);
+      cf.drawImage(cinta, c1 + cintaAn, 3, cintaAn, FRANJA_CINTA);
+      cf.drawImage(cinta, c2, al - FRANJA_CINTA, cintaAn, FRANJA_CINTA);
+      cf.drawImage(cinta, c2 + cintaAn, al - FRANJA_CINTA, cintaAn, FRANJA_CINTA);
+      cf.globalAlpha = 1;
+    }
+
+    cf.globalCompositeOperation = "lighter";
+
+    for(let k = 0; k < 3; k++){
+      const amp = al * (.34 - k * .08), giro = t * (.09 + k * .05),
+            paso = .0055 + k * .0026;
+      cf.strokeStyle = `rgba(120,205,240,${.20 - k * .05})`;
+      cf.lineWidth = 1;
+      cf.beginPath();
+      for(let x = 0; x <= an; x += 8){
+        const y = al * .5 + Math.sin(x * paso + giro) * amp
+                          * Math.cos(x * paso * .37 - giro * .6);
+        x ? cf.lineTo(x, y) : cf.moveTo(x, y);
+      }
+      cf.stroke();
+    }
+
+    const POSTE = 3, techo = al * .46;
+    const respira = .92 + .08 * Math.sin(t * .5);
+    const centro = (((t * .09) % 1.7) - .35) * an;
+
+    const tinte = cf.createLinearGradient(0, 0, 0, al);
+    tinte.addColorStop(0,   "rgba(20,150,220,0)");
+    tinte.addColorStop(.3,  "rgba(25,190,245,.34)");
+    tinte.addColorStop(.46, "rgba(90,230,255,.9)");
+    tinte.addColorStop(.5,  "rgba(190,252,255,1)");
+    tinte.addColorStop(.54, "rgba(90,230,255,.9)");
+    tinte.addColorStop(.7,  "rgba(25,190,245,.34)");
+    tinte.addColorStop(1,   "rgba(20,150,220,0)");
+    const trazo = new Path2D();
+    for(let x = 0; x < an; x += POSTE){
+      const u = x / an;
+      const forma   = .5 + .5 * Math.exp(-((u - .5) ** 2) / .2);
+      const textura = Math.pow(fractal(x * .055 + t * .6), 1.7);
+      const punta   = Math.pow(fractal(x * .011 - t * .22), 6) * 7;
+      const dp = (x - centro) / (an * .16);
+      const pulso  = 1 + 1.2 * Math.exp(-dp * dp);
+      const dm = (x - raton.x) / 150;
+      const cursor = 1 + 1.4 * Math.exp(-dm * dm) * raton.fuerza;
+      let h = al * .19 * forma * (textura * .85 + punta) * respira * pulso * cursor;
+      h = techo * (1 - Math.exp(-h / techo));
+      if(h < .5) continue;
+      const y = ejeEn();
+      trazo.moveTo(x, y - h); trazo.lineTo(x, y + h);
+    }
+    const bruma = cf.createLinearGradient(0, 0, 0, al);
+    bruma.addColorStop(0,   "rgba(10,120,190,0)");
+    bruma.addColorStop(.5,  "rgba(30,180,240,.3)");
+    bruma.addColorStop(1,   "rgba(10,120,190,0)");
+    cf.strokeStyle = bruma; cf.lineWidth = 5;   cf.stroke(trazo);
+    cf.strokeStyle = tinte; cf.lineWidth = 1.4; cf.stroke(trazo);
+
+    for(const [grosor, color] of [[11, "rgba(60,180,235,.22)"],
+                                  [4,  "rgba(90,215,250,.34)"],
+                                  [1.2, "rgba(225,254,255,1)"]]){
+      cf.strokeStyle = color; cf.lineWidth = grosor;
+      cf.beginPath();
+      cf.moveTo(0, ejeEn()); cf.lineTo(an, ejeEn());
+      cf.stroke();
+    }
+
+    cf.globalCompositeOperation = "source-over";
+  }
+
+  const nacer = () => chispas.push({
+    x: raton.x + (Math.random() - .5) * 26,
+    y: raton.y + (Math.random() - .5) * 14,
+    vx: (Math.random() - .5) * .9,
+    vy: -.35 - Math.random() * .85,
+    h:  3 + Math.random() * 9,
+    vida: 1,
+    ritmo: .012 + Math.random() * .018,
+  });
+
+  function frente(){
+    if(!an || !al) return;
+    cp.clearRect(0, 0, an, al);
+    if(raton.fuerza < .01 && !chispas.length) return;
+    cp.globalCompositeOperation = "lighter";
+
+    const R = 190;
+    const halo = cp.createRadialGradient(raton.x, raton.y, 0, raton.x, raton.y, R);
+    halo.addColorStop(0,   `rgba(64,190,235,${.18 * raton.fuerza})`);
+    halo.addColorStop(.45, `rgba(40,140,205,${.07 * raton.fuerza})`);
+    halo.addColorStop(1,   "rgba(20,90,160,0)");
+    cp.fillStyle = halo;
+    cp.fillRect(raton.x - R, raton.y - R, R * 2, R * 2);
+
+    for(let i = chispas.length - 1; i >= 0; i--){
+      const c = chispas[i];
+      c.x += c.vx; c.y += c.vy; c.vy -= .004; c.vida -= c.ritmo;
+      if(c.vida <= 0){ chispas.splice(i, 1); continue; }
+      cp.strokeStyle = `rgba(160,235,255,${c.vida * .75})`;
+      cp.lineWidth = 1.3;
+      cp.beginPath(); cp.moveTo(c.x, c.y);
+      cp.lineTo(c.x, c.y - c.h * c.vida); cp.stroke();
+    }
+    cp.globalCompositeOperation = "source-over";
+  }
+
+  let lazo = 0, aLaVista = true;
+  const t0 = performance.now();
+  function cuadro(ahora){
+    const t = (ahora - t0) / 1000;
+    raton.fuerza += ((raton.dentro ? 1 : 0) - raton.fuerza) * .09;
+    if(raton.dentro && Math.random() < .55) nacer();
+    fondo(t); frente();
+    lazo = requestAnimationFrame(cuadro);
+  }
+  const andar = () => { if(!lazo && !quieto) lazo = requestAnimationFrame(cuadro); };
+  const parar = () => { if(lazo){ cancelAnimationFrame(lazo); lazo = 0; } };
+
+  const decidir = () => (aLaVista && !document.hidden) ? andar() : parar();
+  if("IntersectionObserver" in window)
+    new IntersectionObserver(f => { aLaVista = f[0].isIntersecting; decidir(); },
+      {threshold: 0}).observe(zona);
+  document.addEventListener("visibilitychange", decidir);
+
+  zona.addEventListener("pointermove", e => {
+    if(e.pointerType === "touch") return;
+    const r = zona.getBoundingClientRect();
+    raton.x = e.clientX - r.left; raton.y = e.clientY - r.top;
+    raton.dentro = true;
+  });
+  zona.addEventListener("pointerleave", () => { raton.dentro = false; });
+
+  const rehacer = () => { medir(); armarCinta(); if(quieto) fondo(0); };
+  rehacer();
+  let rtmr;
+  addEventListener("resize", () => { clearTimeout(rtmr); rtmr = setTimeout(rehacer, 120); });
+  if ("ResizeObserver" in window) new ResizeObserver(() => { clearTimeout(rtmr); rtmr = setTimeout(rehacer, 120); }).observe(zona);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(rehacer);
+  if(!quieto) decidir();
+}
+portada();
+
+let tmr;
+addEventListener("resize", ()=>{ clearTimeout(tmr);
+  tmr=setTimeout(()=>{ if(DATOS){ g1();g5();g2();g3(); } }, 120); });
+</script>
+<script data-goatcounter="https://bohozx.goatcounter.com/count" async src="/assets/goatcounter.js"></script>
+</body>
+</html>
